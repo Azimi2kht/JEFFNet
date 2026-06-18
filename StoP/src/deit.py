@@ -22,7 +22,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 from torch.utils.checkpoint import checkpoint
-from src.utils import trunc_normal_
+from .utils import trunc_normal_
 
 
 def get_2d_sincos_pos_embed(embed_dim, grid_size, cls_token=False):

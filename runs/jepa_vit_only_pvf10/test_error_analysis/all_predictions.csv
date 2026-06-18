@@ -1,0 +1,555 @@
+path,true_idx,pred_idx,true_class,pred_class,confidence,is_correct
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230222151408_0851_T_000006.png,0,0,Debris cover,Debris cover,0.5089880228042603,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230223110907_0039_T_000004.png,0,0,Debris cover,Debris cover,0.9442002177238464,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230223112127_0378_T_000005.png,0,0,Debris cover,Debris cover,0.9669445157051086,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230223112131_0381_T_000001.png,0,0,Debris cover,Debris cover,0.9831037521362305,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230223112133_0382_T_000011.png,0,0,Debris cover,Debris cover,0.9567248821258545,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230223120307_0405_T_000005.png,0,0,Debris cover,Debris cover,0.9976598024368286,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230223120307_0405_T_000007.png,0,3,Debris cover,healthy panel,0.9998531341552734,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230227130101_0060_T_000001.png,0,5,Debris cover,junction box heat,0.9997732043266296,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230227133536_0979_T_000009.png,0,0,Debris cover,Debris cover,0.650882363319397,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230228134603_0835_T_000001.png,0,2,Debris cover,break,0.9998340606689453,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230228145355_0243_T_000003.png,0,3,Debris cover,healthy panel,0.9999492168426514,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230302160919_0064_T_000010.png,0,0,Debris cover,Debris cover,0.9991187453269958,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230302161112_0135_T_000009.png,0,0,Debris cover,Debris cover,0.9607551693916321,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230302161210_0169_T_000008.png,0,3,Debris cover,healthy panel,0.9938647150993347,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230302161210_0169_T_000009.png,0,0,Debris cover,Debris cover,0.9684475064277649,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230302162440_0437_T_000003.png,0,3,Debris cover,healthy panel,0.9847641587257385,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230302163348_0658_T_000009.png,0,0,Debris cover,Debris cover,0.987125813961029,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230302163842_0787_T_000005.png,0,0,Debris cover,Debris cover,0.9996812343597412,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230302164314_0901_T_000008.png,0,0,Debris cover,Debris cover,0.9998040795326233,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230302164928_0983_T_000015.png,0,0,Debris cover,Debris cover,0.9995498061180115,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230308152301_0274_T_000002.png,0,0,Debris cover,Debris cover,0.9998503923416138,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230308152923_0387_T_000007.png,0,3,Debris cover,healthy panel,0.9984336495399475,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230308160837_0121_T_000008.png,0,0,Debris cover,Debris cover,0.9982554316520691,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230308161123_0158_T_000012.png,0,0,Debris cover,Debris cover,0.9999576807022095,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230308161753_0245_T_000004.png,0,0,Debris cover,Debris cover,0.9999213218688965,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230513132205_0401_T_000001.png,0,6,Debris cover,shadow,0.6830635666847229,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230513153816_0426_T_000002.png,0,0,Debris cover,Debris cover,0.9998730421066284,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230513153916_0468_T_000003.png,0,0,Debris cover,Debris cover,0.9988589286804199,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230513154359_0664_T_000002.png,0,0,Debris cover,Debris cover,0.9994158744812012,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230513154400_0665_T_000001.png,0,0,Debris cover,Debris cover,0.9921616911888123,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230513155138_0985_T_000003.png,0,0,Debris cover,Debris cover,0.9998865127563477,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230513160210_0327_T_000004.png,0,3,Debris cover,healthy panel,0.9760177135467529,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230513160210_0327_T_000005.png,0,3,Debris cover,healthy panel,0.9583935737609863,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230513160427_0422_T_000004.png,0,0,Debris cover,Debris cover,0.9944348931312561,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230513160701_0527_T_000006.png,0,3,Debris cover,healthy panel,0.9873210191726685,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230513160916_0620_T_000005.png,0,0,Debris cover,Debris cover,0.7884488105773926,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20230513161142_0720_T_000002.png,0,0,Debris cover,Debris cover,0.9997377991676331,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20231114132243_0442_T_000001.png,0,0,Debris cover,Debris cover,0.9999030828475952,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20231121154408_0115_T_000001.png,0,0,Debris cover,Debris cover,0.5086225867271423,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20231121161602_0361_T_000001.png,0,3,Debris cover,healthy panel,0.6782479286193848,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/Debris cover/DJI_20231121161625_0372_T_000004.png,0,0,Debris cover,Debris cover,0.9650775194168091,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230222130227_0261_T_000010.png,1,1,bottom dirt,bottom dirt,0.9992893934249878,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230222130227_0261_T_000018.png,1,1,bottom dirt,bottom dirt,0.9988961219787598,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230222130227_0261_T_000021.png,1,1,bottom dirt,bottom dirt,0.9997119307518005,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230222130253_0277_T_000009.png,1,1,bottom dirt,bottom dirt,0.998234748840332,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230222130310_0285_T_000001.png,1,4,bottom dirt,hot cell,0.9707074165344238,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230222130345_0306_T_000005.png,1,4,bottom dirt,hot cell,0.7768579125404358,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230222130646_0399_T_000004.png,1,1,bottom dirt,bottom dirt,0.9998880624771118,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230222131126_0528_T_000008.png,1,1,bottom dirt,bottom dirt,0.9994530081748962,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230222131151_0540_T_000009.png,1,1,bottom dirt,bottom dirt,0.6058511734008789,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230222131227_0556_T_000008.png,1,1,bottom dirt,bottom dirt,0.9938725233078003,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230222131227_0556_T_000024.png,1,1,bottom dirt,bottom dirt,0.9995521903038025,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230222131355_0593_T_000005.png,1,1,bottom dirt,bottom dirt,0.9988654851913452,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230222131640_0663_T_000003.png,1,4,bottom dirt,hot cell,0.8454025387763977,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230222135852_0613_T_000010.png,1,4,bottom dirt,hot cell,0.5086880326271057,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230222135905_0619_T_000006.png,1,1,bottom dirt,bottom dirt,0.9998524188995361,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230222140309_0722_T_000011.png,1,1,bottom dirt,bottom dirt,0.9998698234558105,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230222140328_0731_T_000004.png,1,1,bottom dirt,bottom dirt,0.9996577501296997,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230222140328_0731_T_000007.png,1,1,bottom dirt,bottom dirt,0.9997130036354065,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230222140328_0731_T_000019.png,1,1,bottom dirt,bottom dirt,0.9786407351493835,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230222140418_0751_T_000006.png,1,1,bottom dirt,bottom dirt,0.9995039701461792,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230222140644_0810_T_000013.png,1,1,bottom dirt,bottom dirt,0.9995313882827759,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230222151440_0864_T_000005.png,1,1,bottom dirt,bottom dirt,0.9407080411911011,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230223104025_0164_T_000009.png,1,1,bottom dirt,bottom dirt,0.9996236562728882,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230223104434_0281_T_000001.png,1,1,bottom dirt,bottom dirt,0.999757707118988,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230223104434_0281_T_000007.png,1,1,bottom dirt,bottom dirt,0.9999054670333862,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230223104434_0281_T_000015.png,1,1,bottom dirt,bottom dirt,0.9999310970306396,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230223104434_0281_T_000021.png,1,1,bottom dirt,bottom dirt,0.999848484992981,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230223105049_0455_T_000003.png,1,1,bottom dirt,bottom dirt,0.999931812286377,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230223114644_0972_T_000003.png,1,1,bottom dirt,bottom dirt,0.9998403787612915,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230223114644_0972_T_000005.png,1,4,bottom dirt,hot cell,0.9999147653579712,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230223114647_0973_T_000004.png,1,1,bottom dirt,bottom dirt,0.9995744824409485,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230223135007_0150_T_000007.png,1,4,bottom dirt,hot cell,0.9992560744285583,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20230228122803_0500_T_000002.png,1,1,bottom dirt,bottom dirt,0.9923094511032104,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20231114115929_0365_T_000003.png,1,1,bottom dirt,bottom dirt,0.9999173879623413,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20231114120227_0452_T_000013.png,1,1,bottom dirt,bottom dirt,0.9269006252288818,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20231114120359_0497_T_000005.png,1,1,bottom dirt,bottom dirt,0.9875276684761047,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/bottom dirt/DJI_20231114142546_0386_T_000002.png,1,1,bottom dirt,bottom dirt,0.9998101592063904,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/break/DJI_20230223114723_0987_T_000001.png,2,2,break,break,0.9997088313102722,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/break/DJI_20230223123545_0400_T_000003.png,2,2,break,break,0.99868243932724,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/break/DJI_20230223123821_0477_T_000001.png,2,2,break,break,0.9999071359634399,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/break/DJI_20230223123934_0510_T_000003.png,2,4,break,hot cell,0.8078927993774414,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/break/DJI_20230228130537_0770_T_000003.png,2,4,break,hot cell,0.5446880459785461,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/break/DJI_20230228133036_0483_T_000001.png,2,2,break,break,0.9981207251548767,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/break/DJI_20230228133758_0679_T_000002.png,2,2,break,break,0.9998148083686829,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/break/DJI_20230228134045_0749_T_000006.png,2,2,break,break,0.9961524605751038,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/break/DJI_20230228134647_0853_T_000001.png,2,2,break,break,0.9842758178710938,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/break/DJI_20230228135239_0995_T_000001.png,2,2,break,break,0.9983664155006409,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/break/DJI_20231114114811_0032_T_000001.png,2,4,break,hot cell,0.8801713585853577,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/break/DJI_20231114115808_0325_T_000003.png,2,2,break,break,0.9998774528503418,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/break/DJI_20231114153349_0256_T_000001.png,2,4,break,hot cell,0.9366737008094788,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230222130057_0210_T_000002.png,3,3,healthy panel,healthy panel,0.9961762428283691,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230222130104_0215_T_000001.png,3,3,healthy panel,healthy panel,0.9487439393997192,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230222130104_0215_T_000015.png,3,3,healthy panel,healthy panel,0.9998595714569092,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230222130345_0306_T_000001.png,3,3,healthy panel,healthy panel,0.9743331670761108,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230222131104_0519_T_000015.png,3,3,healthy panel,healthy panel,0.9999788999557495,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230222131145_0537_T_000008.png,3,3,healthy panel,healthy panel,0.9908088445663452,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230222131409_0599_T_000002.png,3,3,healthy panel,healthy panel,0.9458388686180115,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230222131547_0641_T_000006.png,3,3,healthy panel,healthy panel,0.5359019041061401,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230222131601_0647_T_000001.png,3,3,healthy panel,healthy panel,0.9996761083602905,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230222132420_0852_T_000006.png,3,1,healthy panel,bottom dirt,0.9050597548484802,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230222143519_0593_T_000005.png,3,3,healthy panel,healthy panel,0.584774911403656,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223103951_0146_T_000004.png,3,3,healthy panel,healthy panel,0.9998856782913208,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223103951_0146_T_000005.png,3,3,healthy panel,healthy panel,0.9997742772102356,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223104025_0164_T_000007.png,3,3,healthy panel,healthy panel,0.9999080896377563,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223104025_0164_T_000008.png,3,3,healthy panel,healthy panel,0.9998822212219238,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223104136_0198_T_000008.png,3,3,healthy panel,healthy panel,0.9994181394577026,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223110843_0025_T_000004.png,3,3,healthy panel,healthy panel,0.9857968688011169,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223110907_0039_T_000002.png,3,5,healthy panel,junction box heat,0.8693689703941345,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223111320_0085_T_000003.png,3,4,healthy panel,hot cell,0.9983578324317932,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223111330_0092_T_000004.png,3,0,healthy panel,Debris cover,0.8934898376464844,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223111345_0101_T_000001.png,3,3,healthy panel,healthy panel,0.9942836165428162,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223112115_0371_T_000006.png,3,3,healthy panel,healthy panel,0.9637261629104614,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223112133_0382_T_000004.png,3,3,healthy panel,healthy panel,0.9990336894989014,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223112141_0385_T_000004.png,3,0,healthy panel,Debris cover,0.9965831637382507,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223113336_0636_T_000003.png,3,1,healthy panel,bottom dirt,0.8924204111099243,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223113741_0746_T_000005.png,3,5,healthy panel,junction box heat,0.7837502956390381,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223114327_0891_T_000003.png,3,3,healthy panel,healthy panel,0.9995930790901184,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223114639_0970_T_000004.png,3,3,healthy panel,healthy panel,0.9990873336791992,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223114723_0987_T_000004.png,3,3,healthy panel,healthy panel,0.9999271631240845,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223114733_0991_T_000004.png,3,3,healthy panel,healthy panel,0.9992558360099792,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223114804_0006_T_000006.png,3,3,healthy panel,healthy panel,0.9998327493667603,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223115147_0154_T_000004.png,3,3,healthy panel,healthy panel,0.952491283416748,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223115208_0167_T_000006.png,3,3,healthy panel,healthy panel,0.9926195740699768,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223115216_0173_T_000005.png,3,3,healthy panel,healthy panel,0.9936816692352295,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223115320_0207_T_000006.png,3,3,healthy panel,healthy panel,0.9999550580978394,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223120433_0454_T_000003.png,3,3,healthy panel,healthy panel,0.9998914003372192,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223120433_0454_T_000004.png,3,3,healthy panel,healthy panel,0.9996954202651978,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223123532_0394_T_000009.png,3,3,healthy panel,healthy panel,0.9998261332511902,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223123545_0400_T_000009.png,3,3,healthy panel,healthy panel,0.9999712705612183,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223123729_0451_T_000003.png,3,3,healthy panel,healthy panel,0.9957184195518494,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223123735_0454_T_000006.png,3,3,healthy panel,healthy panel,0.99986732006073,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223132111_0227_T_000004.png,3,3,healthy panel,healthy panel,0.9986097812652588,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230223133839_0205_T_000005.png,3,3,healthy panel,healthy panel,0.994255006313324,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230227124046_0425_T_000002.png,3,3,healthy panel,healthy panel,0.9977647066116333,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230227131150_0429_T_000003.png,3,5,healthy panel,junction box heat,0.9467731714248657,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230227133536_0979_T_000015.png,3,3,healthy panel,healthy panel,0.9997135996818542,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230227134524_0325_T_000005.png,3,3,healthy panel,healthy panel,0.9995850920677185,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230227135343_0576_T_000004.png,3,5,healthy panel,junction box heat,0.7230379581451416,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230227153415_0091_T_000004.png,3,5,healthy panel,junction box heat,0.5501718521118164,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230227153522_0135_T_000003.png,3,3,healthy panel,healthy panel,0.9072340130805969,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230227162830_0071_T_000006.png,3,3,healthy panel,healthy panel,0.9999688863754272,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230227163129_0200_T_000002.png,3,3,healthy panel,healthy panel,0.9996563196182251,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230227163132_0201_T_000005.png,3,3,healthy panel,healthy panel,0.9931789636611938,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230227163238_0239_T_000002.png,3,3,healthy panel,healthy panel,0.9676483273506165,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230227163238_0239_T_000007.png,3,3,healthy panel,healthy panel,0.9998016953468323,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230227163647_0380_T_000003.png,3,0,healthy panel,Debris cover,0.9920569062232971,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230227163800_0423_T_000004.png,3,3,healthy panel,healthy panel,0.9994639754295349,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230227164631_0673_T_000005.png,3,3,healthy panel,healthy panel,0.9997500777244568,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230227165344_0001_T_000007.png,3,3,healthy panel,healthy panel,0.9998507499694824,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230228123135_0592_T_000003.png,3,3,healthy panel,healthy panel,0.958660364151001,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230228123317_0638_T_000003.png,3,3,healthy panel,healthy panel,0.9946396946907043,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230228124416_0138_T_000003.png,3,3,healthy panel,healthy panel,0.9233261942863464,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230228124906_0314_T_000004.png,3,3,healthy panel,healthy panel,0.9999300241470337,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230228125836_0591_T_000003.png,3,4,healthy panel,hot cell,0.8128147721290588,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230228132550_0342_T_000002.png,3,3,healthy panel,healthy panel,0.4425288140773773,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230228132925_0449_T_000006.png,3,3,healthy panel,healthy panel,0.9978470802307129,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230228134045_0749_T_000010.png,3,3,healthy panel,healthy panel,0.9912607073783875,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230228134629_0846_T_000002.png,3,1,healthy panel,bottom dirt,0.5739867687225342,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230228134647_0853_T_000003.png,3,3,healthy panel,healthy panel,0.7584611177444458,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230228135239_0995_T_000004.png,3,3,healthy panel,healthy panel,0.999679446220398,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230228142317_0441_T_000003.png,3,3,healthy panel,healthy panel,0.9764566421508789,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230228145352_0242_T_000003.png,3,3,healthy panel,healthy panel,0.9998773336410522,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230228145355_0243_T_000004.png,3,0,healthy panel,Debris cover,0.5506542325019836,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230228150017_0445_T_000003.png,3,0,healthy panel,Debris cover,0.9008406400680542,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230228154800_0188_T_000003.png,3,3,healthy panel,healthy panel,0.9855120778083801,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230228154825_0202_T_000003.png,3,3,healthy panel,healthy panel,0.9999668598175049,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230228155418_0389_T_000003.png,3,3,healthy panel,healthy panel,0.9953886270523071,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230228155536_0427_T_000004.png,3,3,healthy panel,healthy panel,0.9994906187057495,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230228155633_0454_T_000004.png,3,9,healthy panel,substring open circuit,0.994376540184021,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230228160910_0784_T_000006.png,3,3,healthy panel,healthy panel,0.9999669790267944,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230302160919_0064_T_000007.png,3,3,healthy panel,healthy panel,0.9574423432350159,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230302161015_0099_T_000014.png,3,4,healthy panel,hot cell,0.998984158039093,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230302162509_0451_T_000015.png,3,3,healthy panel,healthy panel,0.9989332556724548,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230302163348_0658_T_000020.png,3,0,healthy panel,Debris cover,0.5581614971160889,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230302164314_0901_T_000015.png,3,3,healthy panel,healthy panel,0.9998589754104614,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230302164928_0983_T_000011.png,3,0,healthy panel,Debris cover,0.9801245927810669,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230308152301_0274_T_000005.png,3,3,healthy panel,healthy panel,0.9998970031738281,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230308153543_0028_T_000007.png,3,3,healthy panel,healthy panel,0.9995183944702148,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230308160837_0121_T_000005.png,3,3,healthy panel,healthy panel,0.9998670816421509,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230308161753_0245_T_000017.png,3,3,healthy panel,healthy panel,0.9997639060020447,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230308162038_0282_T_000017.png,3,3,healthy panel,healthy panel,0.9427593946456909,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230308162110_0289_T_000005.png,3,3,healthy panel,healthy panel,0.9993282556533813,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230308162427_0333_T_000004.png,3,3,healthy panel,healthy panel,0.9999505281448364,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230315110853_0103_T_000003.png,3,3,healthy panel,healthy panel,0.9979825019836426,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230315135932_0395_T_000015.png,3,3,healthy panel,healthy panel,0.9999649524688721,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230315163004_0067_T_000006.png,3,3,healthy panel,healthy panel,0.9979508519172668,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230325151343_0297_T_000003.png,3,3,healthy panel,healthy panel,0.8762525916099548,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230407102517_0170_T_000002.png,3,3,healthy panel,healthy panel,0.999955415725708,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230407112358_0102_T_000002.png,3,3,healthy panel,healthy panel,0.999864935874939,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230407112720_0203_T_000005.png,3,3,healthy panel,healthy panel,0.9998701810836792,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230407113824_0535_T_000003.png,3,3,healthy panel,healthy panel,0.9998934268951416,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230407155314_0683_T_000011.png,3,3,healthy panel,healthy panel,0.9998034834861755,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230407155314_0683_T_000012.png,3,3,healthy panel,healthy panel,0.9995916485786438,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230411103633_0110_T_000003.png,3,3,healthy panel,healthy panel,0.9998692274093628,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230411103701_0124_T_000001.png,3,3,healthy panel,healthy panel,0.9819213151931763,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230411104204_0276_T_000006.png,3,3,healthy panel,healthy panel,0.9989218711853027,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230411141328_0555_T_000002.png,3,0,healthy panel,Debris cover,0.9653993844985962,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230411162055_0007_T_000005.png,3,3,healthy panel,healthy panel,0.9993379712104797,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230512123118_0312_T_000003.png,3,3,healthy panel,healthy panel,0.9999115467071533,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20230513132205_0401_T_000003.png,3,3,healthy panel,healthy panel,0.9997560381889343,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114114845_0049_T_000006.png,3,3,healthy panel,healthy panel,0.9993064403533936,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114114853_0053_T_000006.png,3,3,healthy panel,healthy panel,0.9998146891593933,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114121827_0069_T_000010.png,3,3,healthy panel,healthy panel,0.9470199346542358,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114121844_0077_T_000002.png,3,3,healthy panel,healthy panel,0.9999604225158691,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114122616_0299_T_000003.png,3,3,healthy panel,healthy panel,0.9998559951782227,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114122655_0318_T_000008.png,3,3,healthy panel,healthy panel,0.9998650550842285,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114123125_0450_T_000007.png,3,3,healthy panel,healthy panel,0.9998412132263184,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114123218_0476_T_000006.png,3,3,healthy panel,healthy panel,0.9998718500137329,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114123436_0544_T_000004.png,3,3,healthy panel,healthy panel,0.999745786190033,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114124433_0064_T_000003.png,3,3,healthy panel,healthy panel,0.9999468326568604,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114125131_0269_T_000005.png,3,3,healthy panel,healthy panel,0.9999806880950928,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114125534_0388_T_000003.png,3,3,healthy panel,healthy panel,0.9998527765274048,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114125534_0388_T_000006.png,3,3,healthy panel,healthy panel,0.7835966944694519,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114130026_0531_T_000004.png,3,3,healthy panel,healthy panel,0.9998685121536255,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114131737_0292_T_000002.png,3,3,healthy panel,healthy panel,0.9961296319961548,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114132038_0381_T_000003.png,3,3,healthy panel,healthy panel,0.9995980858802795,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114133137_0034_T_000003.png,3,3,healthy panel,healthy panel,0.9998548030853271,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114133803_0223_T_000002.png,3,3,healthy panel,healthy panel,0.9999183416366577,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114134118_0319_T_000005.png,3,3,healthy panel,healthy panel,0.999954104423523,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114134155_0337_T_000011.png,3,3,healthy panel,healthy panel,0.923699676990509,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114135530_0016_T_000002.png,3,3,healthy panel,healthy panel,0.9999208450317383,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114135609_0035_T_000003.png,3,3,healthy panel,healthy panel,0.999964714050293,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114140404_0268_T_000002.png,3,3,healthy panel,healthy panel,0.9993287324905396,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114141512_0075_T_000004.png,3,3,healthy panel,healthy panel,0.9999217987060547,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114141803_0159_T_000003.png,3,3,healthy panel,healthy panel,0.999964714050293,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114141957_0215_T_000003.png,3,3,healthy panel,healthy panel,0.9999511241912842,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114142146_0268_T_000010.png,3,3,healthy panel,healthy panel,0.9998726844787598,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231114142957_0509_T_000018.png,3,3,healthy panel,healthy panel,0.999963641166687,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231116132717_0323_T_000002.png,3,3,healthy panel,healthy panel,0.9991769194602966,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231116134751_0074_T_000002.png,3,3,healthy panel,healthy panel,0.7379104495048523,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231116162911_0388_T_000012.png,3,3,healthy panel,healthy panel,0.9826851487159729,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231121154207_0058_T_000004.png,3,3,healthy panel,healthy panel,0.7153530716896057,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231121154627_0180_T_000002.png,3,3,healthy panel,healthy panel,0.9690621495246887,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231121154953_0277_T_000004.png,3,3,healthy panel,healthy panel,0.9650744795799255,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231121161705_0391_T_000003.png,3,3,healthy panel,healthy panel,0.60218346118927,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231121161705_0391_T_000004.png,3,0,healthy panel,Debris cover,0.9344361424446106,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231121162225_0541_T_000006.png,3,0,healthy panel,Debris cover,0.7913545966148376,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231121162721_0680_T_000002.png,3,0,healthy panel,Debris cover,0.5718522071838379,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231121164449_0378_T_000002.png,3,3,healthy panel,healthy panel,0.9998874664306641,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231121164449_0378_T_000003.png,3,3,healthy panel,healthy panel,0.9997827410697937,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/healthy panel/DJI_20231121165610_0698_T_000002.png,3,3,healthy panel,healthy panel,0.9564204812049866,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230222130057_0210_T_000004.png,4,4,hot cell,hot cell,0.9374802708625793,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230222130057_0210_T_000006.png,4,4,hot cell,hot cell,0.9999641180038452,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230222130104_0215_T_000008.png,4,4,hot cell,hot cell,0.9973183274269104,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230222130253_0277_T_000006.png,4,4,hot cell,hot cell,0.99949049949646,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230222130345_0306_T_000013.png,4,4,hot cell,hot cell,0.9999909400939941,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230222130345_0306_T_000016.png,4,4,hot cell,hot cell,0.9550742506980896,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230222131126_0528_T_000004.png,4,1,hot cell,bottom dirt,0.5115950703620911,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230222131126_0528_T_000005.png,4,8,hot cell,string short circuit,0.920635998249054,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230222140405_0746_T_000012.png,4,4,hot cell,hot cell,0.7798131108283997,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230222141421_0908_T_000010.png,4,2,hot cell,break,0.8659659028053284,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223103749_0083_T_000003.png,4,4,hot cell,hot cell,0.9999850988388062,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223103749_0083_T_000004.png,4,4,hot cell,hot cell,0.9993461966514587,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223104145_0202_T_000005.png,4,4,hot cell,hot cell,0.99998939037323,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223105049_0455_T_000009.png,4,3,hot cell,healthy panel,0.9999597072601318,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223111330_0092_T_000001.png,4,4,hot cell,hot cell,0.9999761581420898,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223111347_0102_T_000001.png,4,4,hot cell,hot cell,0.9673020839691162,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223112052_0361_T_000001.png,4,4,hot cell,hot cell,0.9999443292617798,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223112153_0392_T_000003.png,4,3,hot cell,healthy panel,0.9392316937446594,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223112202_0396_T_000001.png,4,4,hot cell,hot cell,0.9999815225601196,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223112202_0396_T_000003.png,4,4,hot cell,hot cell,0.9999765157699585,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223113738_0745_T_000001.png,4,4,hot cell,hot cell,0.9999822378158569,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223113816_0762_T_000001.png,4,4,hot cell,hot cell,0.9904327392578125,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223113816_0762_T_000004.png,4,4,hot cell,hot cell,0.9998828172683716,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223114034_0821_T_000001.png,4,4,hot cell,hot cell,0.9999886751174927,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223114208_0859_T_000004.png,4,4,hot cell,hot cell,0.9998769760131836,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223114516_0935_T_000004.png,4,4,hot cell,hot cell,0.9999746084213257,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223114613_0960_T_000001.png,4,4,hot cell,hot cell,0.9999862909317017,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223114804_0006_T_000002.png,4,4,hot cell,hot cell,0.9999908208847046,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223114807_0008_T_000001.png,4,4,hot cell,hot cell,0.9999769926071167,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223114807_0008_T_000005.png,4,4,hot cell,hot cell,0.999991774559021,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223114845_0033_T_000008.png,4,3,hot cell,healthy panel,0.9999622106552124,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223114850_0036_T_000003.png,4,4,hot cell,hot cell,0.9933847784996033,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223114850_0036_T_000005.png,4,4,hot cell,hot cell,0.9992303848266602,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223115034_0107_T_000004.png,4,3,hot cell,healthy panel,0.9934592247009277,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223115223_0176_T_000002.png,4,4,hot cell,hot cell,0.9999767541885376,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223115259_0196_T_000001.png,4,4,hot cell,hot cell,0.9999524354934692,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223123545_0400_T_000001.png,4,0,hot cell,Debris cover,0.9090681076049805,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223125720_0841_T_000001.png,4,4,hot cell,hot cell,0.9999970197677612,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223133353_0050_T_000001.png,4,4,hot cell,hot cell,0.9999977350234985,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223133454_0084_T_000004.png,4,4,hot cell,hot cell,0.9999711513519287,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223133454_0084_T_000008.png,4,4,hot cell,hot cell,0.999992847442627,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223133935_0233_T_000003.png,4,2,hot cell,break,0.8069982528686523,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230223135908_0042_T_000008.png,4,4,hot cell,hot cell,0.9999386072158813,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230227154519_0473_T_000003.png,4,4,hot cell,hot cell,0.9999914169311523,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230227162648_0002_T_000001.png,4,4,hot cell,hot cell,0.999971866607666,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230227162830_0071_T_000004.png,4,4,hot cell,hot cell,0.999818742275238,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230227165612_0112_T_000001.png,4,4,hot cell,hot cell,0.9991586208343506,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230228122926_0538_T_000001.png,4,4,hot cell,hot cell,0.9979750514030457,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230228124138_0032_T_000006.png,4,4,hot cell,hot cell,0.8384722471237183,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230228134016_0737_T_000004.png,4,4,hot cell,hot cell,0.9999403953552246,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230228134016_0737_T_000005.png,4,4,hot cell,hot cell,0.9997093081474304,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230228134016_0737_T_000006.png,4,4,hot cell,hot cell,0.9999557733535767,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230228143647_0803_T_000003.png,4,4,hot cell,hot cell,0.9999914169311523,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230228144007_0883_T_000002.png,4,3,hot cell,healthy panel,0.997731626033783,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230228145244_0200_T_000003.png,4,4,hot cell,hot cell,0.9999959468841553,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230228155726_0481_T_000003.png,4,4,hot cell,hot cell,0.9999958276748657,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230228155925_0534_T_000005.png,4,3,hot cell,healthy panel,0.9999420642852783,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230228160910_0784_T_000002.png,4,4,hot cell,hot cell,0.999991774559021,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230228160910_0784_T_000004.png,4,4,hot cell,hot cell,0.9999974966049194,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230228161819_0171_T_000002.png,4,4,hot cell,hot cell,0.99997878074646,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230302160908_0057_T_000014.png,4,4,hot cell,hot cell,0.9996210336685181,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230302160919_0064_T_000002.png,4,4,hot cell,hot cell,0.9960143566131592,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230302161112_0135_T_000004.png,4,4,hot cell,hot cell,0.9999856948852539,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230302161210_0169_T_000002.png,4,4,hot cell,hot cell,0.9999406337738037,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230302161210_0169_T_000012.png,4,4,hot cell,hot cell,0.9999721050262451,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230302161210_0169_T_000014.png,4,4,hot cell,hot cell,0.9987101554870605,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230302161214_0172_T_000006.png,4,4,hot cell,hot cell,0.9999077320098877,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230302161214_0172_T_000008.png,4,4,hot cell,hot cell,0.9996322393417358,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230302165041_0025_T_000003.png,4,4,hot cell,hot cell,0.9484497308731079,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230308162427_0333_T_000001.png,4,4,hot cell,hot cell,0.9984869956970215,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230411104339_0323_T_000001.png,4,0,hot cell,Debris cover,0.9982393980026245,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20230411105937_0003_T_000001.png,4,4,hot cell,hot cell,0.6925342082977295,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20231114115302_0175_T_000002.png,4,5,hot cell,junction box heat,0.9773532152175903,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20231114122230_0188_T_000004.png,4,4,hot cell,hot cell,0.9999922513961792,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20231114122230_0188_T_000008.png,4,5,hot cell,junction box heat,0.999538779258728,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20231114123446_0549_T_000008.png,4,4,hot cell,hot cell,0.7659932374954224,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20231114125613_0407_T_000002.png,4,4,hot cell,hot cell,0.9999622106552124,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20231114125656_0428_T_000001.png,4,4,hot cell,hot cell,0.9985973238945007,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20231114130038_0537_T_000003.png,4,4,hot cell,hot cell,0.9999847412109375,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20231114131237_0145_T_000001.png,4,4,hot cell,hot cell,0.999087929725647,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20231114131323_0168_T_000001.png,4,4,hot cell,hot cell,0.9999102354049683,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20231114131439_0205_T_000003.png,4,4,hot cell,hot cell,0.9997493624687195,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20231114131601_0245_T_000001.png,4,4,hot cell,hot cell,0.9996625185012817,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20231114132613_0545_T_000001.png,4,4,hot cell,hot cell,0.9999938011169434,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20231114132613_0545_T_000002.png,4,4,hot cell,hot cell,0.9999462366104126,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20231114134126_0323_T_000005.png,4,4,hot cell,hot cell,0.9999738931655884,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20231114134155_0337_T_000002.png,4,4,hot cell,hot cell,0.9999954700469971,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20231114140735_0371_T_000002.png,4,4,hot cell,hot cell,0.6679432988166809,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20231114142410_0339_T_000001.png,4,6,hot cell,shadow,0.731583297252655,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20231114150840_0206_T_000002.png,4,4,hot cell,hot cell,0.9967144727706909,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20231114150840_0206_T_000007.png,4,4,hot cell,hot cell,0.9999610185623169,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20231114153816_0387_T_000002.png,4,4,hot cell,hot cell,0.9999885559082031,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20231114154700_0003_T_000001.png,4,4,hot cell,hot cell,0.9839711785316467,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/hot cell/DJI_20231121154012_0004_T_000004.png,4,4,hot cell,hot cell,0.9746006727218628,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230223113857_0779_T_000006.png,5,5,junction box heat,junction box heat,0.9148913025856018,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230223114405_0906_T_000008.png,5,5,junction box heat,junction box heat,0.9905517101287842,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230223123851_0491_T_000004.png,5,3,junction box heat,healthy panel,0.9550018310546875,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227123225_0142_T_000006.png,5,5,junction box heat,junction box heat,0.9999693632125854,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227123225_0142_T_000007.png,5,5,junction box heat,junction box heat,0.999921441078186,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227123225_0142_T_000012.png,5,5,junction box heat,junction box heat,0.9997417330741882,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227124121_0446_T_000011.png,5,5,junction box heat,junction box heat,0.9989006519317627,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227124217_0477_T_000004.png,5,5,junction box heat,junction box heat,0.9999686479568481,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227124217_0477_T_000006.png,5,5,junction box heat,junction box heat,0.9999727010726929,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227124217_0477_T_000014.png,5,5,junction box heat,junction box heat,0.999966025352478,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227124428_0539_T_000001.png,5,5,junction box heat,junction box heat,0.99996018409729,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227124428_0539_T_000008.png,5,5,junction box heat,junction box heat,0.9999104738235474,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227124428_0539_T_000010.png,5,5,junction box heat,junction box heat,0.9999402761459351,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227124428_0539_T_000012.png,5,5,junction box heat,junction box heat,0.9999364614486694,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227124428_0539_T_000013.png,5,5,junction box heat,junction box heat,0.999943733215332,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227124428_0539_T_000030.png,5,5,junction box heat,junction box heat,0.9999392032623291,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227124438_0544_T_000007.png,5,5,junction box heat,junction box heat,0.9946639537811279,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227124438_0544_T_000017.png,5,5,junction box heat,junction box heat,0.999969482421875,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227124438_0544_T_000029.png,5,5,junction box heat,junction box heat,0.9999454021453857,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227124938_0681_T_000004.png,5,5,junction box heat,junction box heat,0.9999263286590576,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227125438_0809_T_000004.png,5,5,junction box heat,junction box heat,0.9999680519104004,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227125438_0809_T_000014.png,5,5,junction box heat,junction box heat,0.9999628067016602,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227125438_0809_T_000016.png,5,5,junction box heat,junction box heat,0.9999570846557617,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227125438_0809_T_000020.png,5,5,junction box heat,junction box heat,0.9999561309814453,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227125558_0842_T_000006.png,5,5,junction box heat,junction box heat,0.9999474287033081,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227130008_0027_T_000006.png,5,5,junction box heat,junction box heat,0.9999781847000122,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227130853_0336_T_000003.png,5,9,junction box heat,substring open circuit,0.8057838082313538,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227130956_0369_T_000003.png,5,5,junction box heat,junction box heat,0.9999449253082275,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227131034_0389_T_000001.png,5,5,junction box heat,junction box heat,0.9999691247940063,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227131034_0389_T_000002.png,5,5,junction box heat,junction box heat,0.9999477863311768,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227131148_0427_T_000003.png,5,5,junction box heat,junction box heat,0.9999750852584839,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227131148_0427_T_000004.png,5,5,junction box heat,junction box heat,0.999962568283081,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227131150_0429_T_000001.png,5,5,junction box heat,junction box heat,0.9999759197235107,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227131150_0429_T_000002.png,5,5,junction box heat,junction box heat,0.9999725818634033,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227131150_0429_T_000008.png,5,5,junction box heat,junction box heat,0.9999740123748779,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227131549_0548_T_000004.png,5,5,junction box heat,junction box heat,0.9999425411224365,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227131843_0624_T_000004.png,5,5,junction box heat,junction box heat,0.9999141693115234,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227131843_0624_T_000023.png,5,5,junction box heat,junction box heat,0.9993147850036621,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227133156_0890_T_000009.png,5,5,junction box heat,junction box heat,0.9993863105773926,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227133232_0905_T_000004.png,5,5,junction box heat,junction box heat,0.9999206066131592,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227133232_0905_T_000007.png,5,5,junction box heat,junction box heat,0.9999525547027588,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227133232_0905_T_000008.png,5,5,junction box heat,junction box heat,0.9999649524688721,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227133536_0979_T_000003.png,5,5,junction box heat,junction box heat,0.9998138546943665,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227133536_0979_T_000019.png,5,5,junction box heat,junction box heat,0.9883223176002502,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227133536_0979_T_000025.png,5,5,junction box heat,junction box heat,0.9999023675918579,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227133633_0002_T_000003.png,5,5,junction box heat,junction box heat,0.9999761581420898,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227133633_0002_T_000005.png,5,5,junction box heat,junction box heat,0.9999529123306274,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227135317_0564_T_000005.png,5,5,junction box heat,junction box heat,0.9998325109481812,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227135343_0576_T_000002.png,5,4,junction box heat,hot cell,0.9865831732749939,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227135343_0576_T_000008.png,5,5,junction box heat,junction box heat,0.9998527765274048,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227135506_0611_T_000003.png,5,5,junction box heat,junction box heat,0.9999184608459473,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230227135923_0725_T_000013.png,5,5,junction box heat,junction box heat,0.9998829364776611,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20230411120013_0112_T_000002.png,5,0,junction box heat,Debris cover,0.9700596332550049,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114114839_0046_T_000005.png,5,5,junction box heat,junction box heat,0.9999552965164185,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114114853_0053_T_000002.png,5,5,junction box heat,junction box heat,0.7581945061683655,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114114903_0058_T_000001.png,5,5,junction box heat,junction box heat,0.9995425939559937,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114115539_0252_T_000003.png,5,3,junction box heat,healthy panel,0.819599449634552,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114115539_0252_T_000005.png,5,5,junction box heat,junction box heat,0.9997639060020447,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114120227_0452_T_000001.png,5,5,junction box heat,junction box heat,0.9992066025733948,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114120359_0497_T_000003.png,5,5,junction box heat,junction box heat,0.999294638633728,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114120656_0584_T_000001.png,5,5,junction box heat,junction box heat,0.9999641180038452,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114121656_0024_T_000005.png,5,5,junction box heat,junction box heat,0.9999687671661377,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114121850_0080_T_000005.png,5,5,junction box heat,junction box heat,0.9999769926071167,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114121912_0091_T_000004.png,5,5,junction box heat,junction box heat,0.9999536275863647,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114122133_0160_T_000001.png,5,5,junction box heat,junction box heat,0.9999727010726929,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114122655_0318_T_000005.png,5,5,junction box heat,junction box heat,0.999642014503479,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114122835_0367_T_000003.png,5,5,junction box heat,junction box heat,0.6093699932098389,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114122835_0367_T_000009.png,5,5,junction box heat,junction box heat,0.9999009370803833,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114122957_0407_T_000006.png,5,5,junction box heat,junction box heat,0.9303349852561951,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114123240_0487_T_000011.png,5,5,junction box heat,junction box heat,0.9999644756317139,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114123446_0549_T_000005.png,5,3,junction box heat,healthy panel,0.9988356232643127,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114124919_0204_T_000005.png,5,4,junction box heat,hot cell,0.8938363194465637,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114125131_0269_T_000002.png,5,5,junction box heat,junction box heat,0.9999314546585083,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114125226_0296_T_000007.png,5,5,junction box heat,junction box heat,0.9981654286384583,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114125504_0373_T_000006.png,5,5,junction box heat,junction box heat,0.9999240636825562,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114125504_0373_T_000007.png,5,5,junction box heat,junction box heat,0.9998757839202881,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114125526_0384_T_000001.png,5,5,junction box heat,junction box heat,0.8170854449272156,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114125526_0384_T_000010.png,5,5,junction box heat,junction box heat,0.9999793767929077,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231114130226_0590_T_000003.png,5,5,junction box heat,junction box heat,0.999976396560669,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/junction box heat/DJI_20231116162946_0405_T_000001.png,5,5,junction box heat,junction box heat,0.9993712306022644,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20230222144746_0061_T_000001.png,6,6,shadow,shadow,0.9908650517463684,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20230222144746_0061_T_000004.png,6,3,shadow,healthy panel,0.6318449974060059,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20230223113504_0677_T_000002.png,6,2,shadow,break,0.9999184608459473,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20230223114644_0972_T_000008.png,6,1,shadow,bottom dirt,0.6671982407569885,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20230223114736_0992_T_000005.png,6,6,shadow,shadow,0.999940037727356,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20230223115147_0154_T_000006.png,6,6,shadow,shadow,0.9999845027923584,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20230223115250_0191_T_000003.png,6,6,shadow,shadow,0.9998674392700195,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20230315135932_0395_T_000009.png,6,3,shadow,healthy panel,0.5376611351966858,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20230315163524_0161_T_000007.png,6,6,shadow,shadow,0.9999516010284424,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20230315163524_0161_T_000010.png,6,7,shadow,short circuit panel,0.7912628054618835,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20230407103749_0546_T_000001.png,6,6,shadow,shadow,0.9997450709342957,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20230407103749_0546_T_000003.png,6,6,shadow,shadow,0.4500260651111603,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20230407134144_0278_T_000003.png,6,6,shadow,shadow,0.9999881982803345,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20231121155303_0366_T_000001.png,6,6,shadow,shadow,0.9999674558639526,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20231121160338_0012_T_000003.png,6,4,shadow,hot cell,0.38240906596183777,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20231121161307_0279_T_000003.png,6,6,shadow,shadow,0.999994158744812,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20231121161309_0280_T_000001.png,6,6,shadow,shadow,0.9999971389770508,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20231121161330_0290_T_000001.png,6,6,shadow,shadow,0.9999969005584717,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20231121161602_0361_T_000006.png,6,6,shadow,shadow,0.9999924898147583,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20231121161712_0394_T_000005.png,6,6,shadow,shadow,0.9999978542327881,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20231121161735_0405_T_000004.png,6,6,shadow,shadow,0.9999970197677612,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20231121162225_0541_T_000003.png,6,6,shadow,shadow,0.9999964237213135,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20231121162454_0611_T_000003.png,6,6,shadow,shadow,0.999975323677063,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20231121162532_0629_T_000004.png,6,6,shadow,shadow,0.9999967813491821,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20231121162548_0636_T_000003.png,6,6,shadow,shadow,0.9999935626983643,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20231121162548_0636_T_000005.png,6,6,shadow,shadow,0.9999964237213135,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20231121162632_0657_T_000005.png,6,6,shadow,shadow,0.9999964237213135,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20231121162632_0657_T_000006.png,6,6,shadow,shadow,0.9999972581863403,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20231121163429_0087_T_000001.png,6,6,shadow,shadow,0.9999960660934448,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/shadow/DJI_20231121164635_0428_T_000004.png,6,6,shadow,shadow,0.999995231628418,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20230222135852_0613_T_000002.png,7,7,short circuit panel,short circuit panel,0.9261229634284973,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20230222140342_0737_T_000003.png,7,7,short circuit panel,short circuit panel,0.9998750686645508,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20230222140710_0821_T_000006.png,7,7,short circuit panel,short circuit panel,0.9536828994750977,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20230222141421_0908_T_000003.png,7,7,short circuit panel,short circuit panel,0.9275684356689453,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20230223114556_0953_T_000001.png,7,7,short circuit panel,short circuit panel,0.8276916146278381,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231110100837_0031_T_000006.png,7,7,short circuit panel,short circuit panel,0.99580979347229,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231110100837_0031_T_000009.png,7,7,short circuit panel,short circuit panel,0.9832966327667236,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114120450_0522_T_000004.png,7,7,short circuit panel,short circuit panel,0.9995856881141663,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114120450_0522_T_000006.png,7,7,short circuit panel,short circuit panel,0.9998927116394043,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114142138_0264_T_000007.png,7,7,short circuit panel,short circuit panel,0.9999957084655762,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114142146_0268_T_000005.png,7,7,short circuit panel,short circuit panel,0.9999873638153076,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114142929_0495_T_000004.png,7,7,short circuit panel,short circuit panel,0.9999963045120239,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114142935_0498_T_000012.png,7,7,short circuit panel,short circuit panel,0.9999855756759644,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114142935_0498_T_000013.png,7,7,short circuit panel,short circuit panel,0.9999525547027588,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114142942_0501_T_000011.png,7,7,short circuit panel,short circuit panel,0.999996542930603,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114142950_0505_T_000003.png,7,7,short circuit panel,short circuit panel,0.9998236298561096,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114142950_0505_T_000004.png,7,7,short circuit panel,short circuit panel,0.9999762773513794,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114142950_0505_T_000013.png,7,7,short circuit panel,short circuit panel,0.9999951124191284,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114143022_0521_T_000008.png,7,7,short circuit panel,short circuit panel,0.9999972581863403,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114143022_0521_T_000010.png,7,7,short circuit panel,short circuit panel,0.9999964237213135,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114143022_0521_T_000012.png,7,7,short circuit panel,short circuit panel,0.9999796152114868,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114143032_0526_T_000012.png,7,7,short circuit panel,short circuit panel,0.9999860525131226,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114143032_0526_T_000014.png,7,7,short circuit panel,short circuit panel,0.9999983310699463,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114143704_0002_T_000004.png,7,7,short circuit panel,short circuit panel,0.9999903440475464,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114143704_0002_T_000005.png,7,7,short circuit panel,short circuit panel,0.9999912977218628,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114143704_0002_T_000017.png,7,7,short circuit panel,short circuit panel,0.9999104738235474,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114143709_0005_T_000019.png,7,7,short circuit panel,short circuit panel,0.9999810457229614,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114143718_0009_T_000015.png,7,7,short circuit panel,short circuit panel,0.9999604225158691,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114143724_0012_T_000002.png,7,7,short circuit panel,short circuit panel,0.999991774559021,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114143724_0012_T_000005.png,7,7,short circuit panel,short circuit panel,0.9999939203262329,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114143724_0012_T_000017.png,7,7,short circuit panel,short circuit panel,0.9999855756759644,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114143730_0015_T_000008.png,7,7,short circuit panel,short circuit panel,0.99892657995224,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231114143926_0072_T_000003.png,7,7,short circuit panel,short circuit panel,0.9999850988388062,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231116162123_0156_T_000002.png,7,7,short circuit panel,short circuit panel,0.9832354784011841,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231116162324_0216_T_000003.png,7,7,short circuit panel,short circuit panel,0.9999756813049316,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231116162330_0219_T_000002.png,7,7,short circuit panel,short circuit panel,0.9999874830245972,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231116162859_0382_T_000005.png,7,7,short circuit panel,short circuit panel,0.999990701675415,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231116162911_0388_T_000008.png,7,7,short circuit panel,short circuit panel,0.9999592304229736,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231116163010_0417_T_000004.png,7,7,short circuit panel,short circuit panel,0.9999940395355225,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231116163123_0453_T_000006.png,7,7,short circuit panel,short circuit panel,0.9999724626541138,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231116163123_0453_T_000008.png,7,7,short circuit panel,short circuit panel,0.9999922513961792,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/short circuit panel/DJI_20231121154911_0257_T_000001.png,7,6,short circuit panel,shadow,0.9990881681442261,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/string short circuit/DJI_20230223125207_0709_T_000001.png,8,8,string short circuit,string short circuit,0.9539005160331726,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/string short circuit/DJI_20230227163307_0255_T_000004.png,8,6,string short circuit,shadow,0.5347239375114441,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/string short circuit/DJI_20230227164653_0684_T_000002.png,8,4,string short circuit,hot cell,0.9998812675476074,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/string short circuit/DJI_20231114131228_0141_T_000003.png,8,8,string short circuit,string short circuit,0.9953130483627319,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/string short circuit/DJI_20231114142942_0501_T_000001.png,8,7,string short circuit,short circuit panel,0.9028944373130798,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/string short circuit/DJI_20231116162316_0212_T_000001.png,8,8,string short circuit,string short circuit,0.6576149463653564,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/string short circuit/DJI_20231116163304_0503_T_000002.png,8,4,string short circuit,hot cell,0.8804802894592285,False
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20230228122654_0466_T_000002.png,9,9,substring open circuit,substring open circuit,0.9999939203262329,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20230228123317_0638_T_000001.png,9,9,substring open circuit,substring open circuit,0.9999935626983643,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20230228123425_0666_T_000002.png,9,9,substring open circuit,substring open circuit,0.9910345673561096,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20230228125429_0478_T_000001.png,9,9,substring open circuit,substring open circuit,0.9999902248382568,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20230228132518_0323_T_000004.png,9,9,substring open circuit,substring open circuit,0.9997983574867249,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20230228133537_0620_T_000003.png,9,9,substring open circuit,substring open circuit,0.9999195337295532,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20230228135408_0053_T_000001.png,9,9,substring open circuit,substring open circuit,0.999981164932251,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20230228145244_0200_T_000001.png,9,9,substring open circuit,substring open circuit,0.9999294281005859,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20230228145434_0262_T_000001.png,9,9,substring open circuit,substring open circuit,0.99988853931427,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20230228150017_0445_T_000001.png,9,9,substring open circuit,substring open circuit,0.9999909400939941,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20230228155633_0454_T_000001.png,9,9,substring open circuit,substring open circuit,0.9823725819587708,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20230228161819_0171_T_000001.png,9,9,substring open circuit,substring open circuit,0.9998944997787476,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20230308154623_0143_T_000001.png,9,9,substring open circuit,substring open circuit,0.9997982382774353,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20230315110853_0103_T_000002.png,9,9,substring open circuit,substring open circuit,0.9999645948410034,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20230315163004_0067_T_000005.png,9,9,substring open circuit,substring open circuit,0.9998840093612671,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20230407110149_0359_T_000001.png,9,9,substring open circuit,substring open circuit,0.9999865293502808,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20230407113113_0319_T_000002.png,9,9,substring open circuit,substring open circuit,0.9999816417694092,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20230407113113_0319_T_000006.png,9,9,substring open circuit,substring open circuit,0.9999803304672241,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20230407120203_0149_T_000001.png,9,9,substring open circuit,substring open circuit,0.9999538660049438,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20230407134324_0328_T_000006.png,9,9,substring open circuit,substring open circuit,0.9999711513519287,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20230407150213_0020_T_000001.png,9,9,substring open circuit,substring open circuit,0.9999649524688721,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20230407155314_0683_T_000010.png,9,9,substring open circuit,substring open circuit,0.7676309943199158,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20230411144543_0386_T_000002.png,9,9,substring open circuit,substring open circuit,0.9996058344841003,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20230411150625_0325_T_000001.png,9,9,substring open circuit,substring open circuit,0.9999402761459351,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114120354_0495_T_000001.png,9,9,substring open circuit,substring open circuit,0.9999188184738159,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114121844_0077_T_000001.png,9,9,substring open circuit,substring open circuit,0.9999194145202637,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114121900_0085_T_000001.png,9,9,substring open circuit,substring open circuit,0.9999603033065796,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114121900_0085_T_000003.png,9,9,substring open circuit,substring open circuit,0.9998142123222351,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114122240_0193_T_000002.png,9,9,substring open circuit,substring open circuit,0.9998313188552856,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114122856_0377_T_000003.png,9,9,substring open circuit,substring open circuit,0.9999370574951172,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114123254_0494_T_000001.png,9,9,substring open circuit,substring open circuit,0.9999217987060547,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114125749_0454_T_000001.png,9,9,substring open circuit,substring open circuit,0.9999939203262329,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114130150_0572_T_000002.png,9,9,substring open circuit,substring open circuit,0.9999878406524658,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114131334_0173_T_000002.png,9,9,substring open circuit,substring open circuit,0.9999910593032837,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114131439_0205_T_000001.png,9,9,substring open circuit,substring open circuit,0.9999784231185913,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114131613_0251_T_000001.png,9,9,substring open circuit,substring open circuit,0.9999954700469971,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114131728_0288_T_000003.png,9,9,substring open circuit,substring open circuit,0.9999376535415649,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114132113_0398_T_000001.png,9,9,substring open circuit,substring open circuit,0.9999264478683472,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114133030_0001_T_000001.png,9,9,substring open circuit,substring open circuit,0.9999783039093018,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114133542_0154_T_000001.png,9,9,substring open circuit,substring open circuit,0.9999843835830688,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114133641_0183_T_000002.png,9,9,substring open circuit,substring open circuit,0.9999717473983765,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114133726_0205_T_000001.png,9,9,substring open circuit,substring open circuit,0.999983549118042,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114133906_0254_T_000002.png,9,9,substring open circuit,substring open circuit,0.9999852180480957,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114134118_0319_T_000001.png,9,9,substring open circuit,substring open circuit,0.9996517896652222,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114134509_0432_T_000001.png,9,9,substring open circuit,substring open circuit,0.9999761581420898,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114135632_0046_T_000001.png,9,9,substring open circuit,substring open circuit,0.999984622001648,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114140336_0254_T_000001.png,9,9,substring open circuit,substring open circuit,0.9999842643737793,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114142550_0388_T_000001.png,9,9,substring open circuit,substring open circuit,0.9999785423278809,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114153942_0429_T_000001.png,9,9,substring open circuit,substring open circuit,0.9999738931655884,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231114154146_0490_T_000001.png,9,9,substring open circuit,substring open circuit,0.9998737573623657,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231116153547_0045_T_000001.png,9,9,substring open circuit,substring open circuit,0.9964916110038757,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231116155819_0164_T_000001.png,9,9,substring open circuit,substring open circuit,0.9825969338417053,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231116160116_0252_T_000001.png,9,9,substring open circuit,substring open circuit,0.9989792108535767,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231116160213_0280_T_000001.png,9,9,substring open circuit,substring open circuit,0.9999555349349976,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231116160925_0494_T_000001.png,9,9,substring open circuit,substring open circuit,0.9964375495910645,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231116162819_0362_T_000001.png,9,9,substring open circuit,substring open circuit,0.9999858140945435,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231116162819_0362_T_000003.png,9,9,substring open circuit,substring open circuit,0.9999865293502808,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231116162835_0370_T_000002.png,9,9,substring open circuit,substring open circuit,0.9999635219573975,True
+/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112/test/substring open circuit/DJI_20231116162911_0388_T_000011.png,9,9,substring open circuit,substring open circuit,0.9996082186698914,True

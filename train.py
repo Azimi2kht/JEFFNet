@@ -1,218 +1,636 @@
-import copy
+import argparse
+import json
 import logging
-import time
+import os
+import random
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+import numpy as np
+import timm
 import torch
 import torch.nn as nn
-import torch.optim as optim
-import torchvision.transforms as transforms
-from sklearn.metrics import accuracy_score, precision_recall_fscore_support
-from src.helper import create_next_run_dir, init_model, load_checkpoint, seed_everything
-from src.transforms import GaussianBlur
+from sklearn.model_selection import train_test_split
+from torch.utils.data import DataLoader, Subset
+from torchvision import datasets, transforms
 from tqdm import tqdm
 
-from src.models.tec import TwoEncoderClassifier, evaluate, predict, run_epoch
-from src.utils.config_loader import load_config
-from src.utils.data import get_dataloaders, get_tfms
-from src.utils.evaluation import ClassificationEvaluator
-from src.utils.loss import get_class_weights
-from src.utils.train import EarlyStopping
-from src.utils.visualize import plot_confusion_matrix
+import StoP.src.deit as deit
+from utils.evaluation import ClassificationEvaluator
+from utils.reproduce import set_seed
 
 logging.basicConfig()
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
 
-# ---- CONFIG ----
-cfg = load_config("configs/train.yaml")
-jepa_path = cfg["train"]["jepa_checkpoint"]
-data_dir = cfg["data"]["data_dir"]
-img_size = cfg["data"]["img_size"]
 
-batch_size = cfg["train"]["batch_size"]
-num_epochs = cfg["train"]["num_epochs"]
-lr = cfg["train"]["lr"]
-num_workers = cfg["train"]["num_workers"]
-patience = cfg["train"]["patience"]
-precision = cfg["train"]["precision"]
-wd = cfg["train"]["weight_decay"]
-seeds = cfg["seeds"]
+parser = argparse.ArgumentParser()
 
-patch_size = cfg["train"]["jepa"]["patch_size"]
-model_name = cfg["train"]["jepa"]["model_name"]
-crop_size = img_size
-pred_depth = cfg["train"]["jepa"]["pred_depth"]
-pred_emb_dim = cfg["train"]["jepa"]["pred_emb_dim"]
-results_path = Path(cfg["train"]["results_path"])
+parser.add_argument("--patch-size", type=int, default=16, help="patch-size (pixels)")
+parser.add_argument("--res", type=int, default=224, help="resolution")
+parser.add_argument("--lambd", type=float, default=0.00025, help="regularization")
+parser.add_argument(
+    "--penalty",
+    type=str,
+    help="regularization for logistic classifier",
+    default="l2",
+    choices=["l2", "elastic-net"],
+)
+parser.add_argument(
+    "--preload",
+    action="store_true",
+    default="",
+    help="whether to preload embs if possible",
+)
+parser.add_argument("--fname", type=str, default="", help="model architecture")
+parser.add_argument(
+    "--model-name", type=str, default="deit_base", help="model architecture"
+)
+parser.add_argument(
+    "--pretrained", type=str, help="path to pretrained model", default=""
+)
+parser.add_argument(
+    "--device", type=str, default="cuda:0", help="device to run script on"
+)
+parser.add_argument(
+    "--normalize",
+    type=bool,
+    default=True,
+    help="whether to standardize images before feeding to nework",
+)
+parser.add_argument(
+    "--root-path", type=str, default="/datasets01/", help="root directory to data"
+)
+parser.add_argument(
+    "--image-folder",
+    type=str,
+    default="imagenet_full_size/061417/",
+    help="image directory inside root_path",
+)
+parser.add_argument(
+    "--subset-path", type=str, default=None, help="name of dataset to evaluate on"
+)
+parser.add_argument(
+    "--output-dir", type=str, help="directory for the results and outputs"
+)
 
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
-train_tfms, val_tfms = get_tfms(img_size)
-print("train_tfms:", train_tfms)
+args = parser.parse_args()
 
 
-def run_seed(seed: int):
+def load_pretrained(encoder, pretrained):
+    checkpoint = torch.load(pretrained, map_location="cpu")
+    try:
+        pretrained_dict = {
+            k.replace("module.", ""): v for k, v in checkpoint["target_encoder"].items()
+        }
+    except Exception:
+        pretrained_dict = {
+            k.replace("module.", ""): v for k, v in checkpoint["teacher"].items()
+        }
+    for k, v in encoder.state_dict().items():
+        if k not in pretrained_dict:
+            logger.info(f'key "{k}" could not be found in loaded state dict')
+        elif pretrained_dict[k].shape != v.shape:
+            logger.info(
+                f'key "{k}" is of different shape in model and loaded state dict'
+            )
+            pretrained_dict[k] = v
+    msg = encoder.load_state_dict(pretrained_dict, strict=False)
+    print(encoder)
+    logger.info(f"loaded pretrained model with msg: {msg}")
+    try:
+        logger.info(
+            f'loaded pretrained encoder from epoch: {checkpoint["epoch"]} '
+            f"path: {pretrained}"
+        )
+    except Exception:
+        pass
+    del checkpoint
+    return encoder
 
-    seed_everything(seed)
-    run_dir = create_next_run_dir(results_path, seed=seed)
 
-    # ---- DATA ----
-    train_loader, val_loader, test_loader, train_ds, val_ds, test_ds = get_dataloaders(
-        data_dir=data_dir,
-        seed=seed,
+def init_model(device, pretrained, model_name, patch_size, res):
+    encoder = deit.__dict__[model_name](
+        img_size=[res], patch_size=patch_size, predictor_embed_dim=384
+    )
+    encoder.to(device)
+    encoder = load_pretrained(encoder=encoder, pretrained=pretrained)
+
+    return encoder
+
+
+class FusionVitEff(nn.Module):
+    def __init__(
+        self,
+        vit_encoder,
+        num_classes,
+        effnet_name="tf_efficientnetv2_s.in21k",
+        vit_dim=768,
+        proj_dim=512,
+        hidden_dim=512,
+        dropout=0.2,
+        freeze_vit=False,
+        freeze_effnet=False,
+    ):
+        super().__init__()
+
+        # ViT branch
+        self.vit = vit_encoder
+
+        if freeze_vit:
+            for p in self.vit.parameters():
+                p.requires_grad = False
+
+        self.vit_projector = nn.Sequential(
+            nn.Linear(vit_dim, proj_dim),
+            nn.LayerNorm(proj_dim),
+            nn.GELU(),
+            nn.Dropout(dropout),
+        )
+
+        self.vit_scaler = nn.Sequential(
+            nn.Linear(proj_dim, proj_dim),
+            nn.LayerNorm(proj_dim),
+            nn.GELU(),
+            nn.Dropout(dropout),
+            nn.Linear(proj_dim, proj_dim),
+        )
+
+        # EfficientNetV2-S branch
+        self.effnet = timm.create_model(
+            effnet_name,
+            pretrained=True,
+            num_classes=0,
+            global_pool="avg",
+        )
+
+        eff_dim = self.effnet.num_features
+
+        if freeze_effnet:
+            for p in self.effnet.parameters():
+                p.requires_grad = False
+
+        self.eff_projector = nn.Sequential(
+            nn.Linear(eff_dim, proj_dim),
+            nn.LayerNorm(proj_dim),
+            nn.GELU(),
+            nn.Dropout(dropout),
+        )
+
+        self.eff_scaler = nn.Sequential(
+            nn.Linear(proj_dim, proj_dim),
+            nn.LayerNorm(proj_dim),
+            nn.GELU(),
+            nn.Dropout(dropout),
+            nn.Linear(proj_dim, proj_dim),
+        )
+
+        # -------------------------
+        # Fusion classifier
+        # -------------------------
+        fused_dim = 2 * proj_dim
+
+        self.classifier = nn.Sequential(
+            nn.Linear(fused_dim, hidden_dim),
+            nn.LayerNorm(hidden_dim),
+            nn.GELU(),
+            nn.Dropout(dropout),
+            nn.Linear(hidden_dim, num_classes),
+        )
+
+    def forward_vit(self, x):
+        z = self.vit(x)
+
+        # JEPA ViT usually returns patch embeddings: [B, N, 768]
+        if z.ndim == 3:
+            z = z.mean(dim=1)
+
+        # If already pooled: [B, 768]
+        elif z.ndim == 2:
+            pass
+
+        else:
+            raise ValueError(f"Unexpected ViT output shape: {z.shape}")
+
+        return z
+
+    def forward(self, x, return_features=False):
+        # ViT branch
+        f_vit = self.forward_vit(x)  # [B, 768]
+        f_vit = self.vit_projector(f_vit)  # [B, proj_dim]
+        f_vit = self.vit_scaler(f_vit)  # [B, proj_dim]
+
+        # EfficientNetV2-S branch
+        f_eff = self.effnet(x)  # [B, eff_dim]
+        f_eff = self.eff_projector(f_eff)  # [B, proj_dim]
+        f_eff = self.eff_scaler(f_eff)  # [B, proj_dim]
+
+        # Fusion
+        f_fused = torch.cat([f_eff, f_vit], dim=1)
+
+        logits = self.classifier(f_fused)
+
+        if return_features:
+            return {
+                "logits": logits,
+                "f_vit": f_vit,
+                "f_eff": f_eff,
+                "f_fused": f_fused,
+            }
+
+        return logits
+
+
+def train_one_epoch(model, loader, criterion, optimizer, device):
+    model.train()
+
+    total_loss = 0.0
+    total_correct = 0
+    total_samples = 0
+
+    for images, labels in loader:
+        images = images.to(device, non_blocking=True)
+        labels = labels.to(device, non_blocking=True)
+
+        optimizer.zero_grad(set_to_none=True)
+
+        logits = model(images)
+        loss = criterion(logits, labels)
+        loss.backward()
+        optimizer.step()
+
+        batch_size = labels.size(0)
+
+        total_loss += loss.item() * batch_size
+        total_correct += (logits.argmax(dim=1) == labels).sum().item()
+        total_samples += batch_size
+
+    avg_loss = total_loss / total_samples
+    avg_acc = total_correct / total_samples
+
+    return avg_loss, avg_acc
+
+
+@torch.no_grad()
+def evaluate_loss_acc(model, loader, criterion, device):
+    model.eval()
+
+    total_loss = 0.0
+    total_correct = 0
+    total_samples = 0
+
+    for images, labels in loader:
+        images = images.to(device, non_blocking=True)
+        labels = labels.to(device, non_blocking=True)
+
+        logits = model(images)
+        loss = criterion(logits, labels)
+
+        batch_size = labels.size(0)
+
+        total_loss += loss.item() * batch_size
+        total_correct += (logits.argmax(dim=1) == labels).sum().item()
+        total_samples += batch_size
+
+    avg_loss = total_loss / total_samples
+    avg_acc = total_correct / total_samples
+
+    return avg_loss, avg_acc
+
+
+def compute_class_weights(dataset, indices, num_classes):
+    labels = np.array(dataset.targets)
+    selected_labels = labels[indices]
+
+    counts = np.bincount(selected_labels, minlength=num_classes)
+    counts = np.maximum(counts, 1)
+
+    weights = len(selected_labels) / (num_classes * counts)
+    weights = torch.tensor(weights, dtype=torch.float32)
+
+    return weights
+
+
+def save_training_plots(history, output_dir):
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    epochs = [h["epoch"] for h in history]
+
+    train_loss = [h["train_loss"] for h in history]
+    val_loss = [h["val_loss"] for h in history]
+
+    train_acc = [h["train_acc"] for h in history]
+    val_acc = [h["val_acc"] for h in history]
+
+    # Loss plot
+    plt.figure(figsize=(8, 5))
+    plt.plot(epochs, train_loss, label="Train loss")
+    plt.plot(epochs, val_loss, label="Validation loss")
+    plt.xlabel("Epoch")
+    plt.ylabel("Loss")
+    plt.title("Training and validation loss")
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(output_dir / "loss_curve.png", dpi=300)
+    plt.close()
+
+    # Accuracy plot
+    plt.figure(figsize=(8, 5))
+    plt.plot(epochs, train_acc, label="Train accuracy")
+    plt.plot(epochs, val_acc, label="Validation accuracy")
+    plt.xlabel("Epoch")
+    plt.ylabel("Accuracy")
+    plt.title("Training and validation accuracy")
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(output_dir / "accuracy_curve.png", dpi=300)
+    plt.close()
+
+
+# Main training function
+def train_fusion_vit_eff(
+    model,
+    data_root="/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112",
+    output_dir="./runs/fusion_vit_eff",
+    img_size=224,
+    val_ratio=0.1,
+    epochs=100,
+    batch_size=64,
+    lr=3e-4,
+    weight_decay=1e-4,
+    num_workers=0,
+    seed=None,
+    use_amp=True,
+):
+    set_seed(seed)
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+    data_root = Path(data_root)
+    train_dir = data_root / "train"
+    test_dir = data_root / "test"
+
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    best_ckpt_path = output_dir / "best_model.pt"
+    final_metrics_dir = output_dir / "test_metrics"
+    final_metrics_dir.mkdir(parents=True, exist_ok=True)
+
+    # -------------------------
+    # Transforms
+    # -------------------------
+    train_transform = transforms.Compose(
+        [
+            transforms.Resize((img_size, img_size)),
+            transforms.RandomHorizontalFlip(p=0.5),
+            transforms.RandomVerticalFlip(p=0.5),
+            transforms.ColorJitter(brightness=0.5),
+            transforms.ToTensor(),
+            transforms.Normalize(
+                mean=[0.485, 0.456, 0.406],
+                std=[0.229, 0.224, 0.225],
+            ),
+        ]
+    )
+
+    eval_transform = transforms.Compose(
+        [
+            transforms.Resize((img_size, img_size)),
+            transforms.ToTensor(),
+            transforms.Normalize(
+                mean=[0.485, 0.456, 0.406],
+                std=[0.229, 0.224, 0.225],
+            ),
+        ]
+    )
+
+    full_train_aug = datasets.ImageFolder(
+        root=str(train_dir),
+        transform=train_transform,
+    )
+
+    full_train_eval = datasets.ImageFolder(
+        root=str(train_dir),
+        transform=eval_transform,
+    )
+
+    test_dataset = datasets.ImageFolder(
+        root=str(test_dir),
+        transform=eval_transform,
+    )
+
+    class_names = full_train_aug.classes
+    num_classes = len(class_names)
+
+    print("Classes:")
+    for i, cls in enumerate(class_names):
+        print(f"{i}: {cls}")
+
+    # -------------------------
+    # Stratified train/val split
+    # -------------------------
+    targets = np.array(full_train_aug.targets)
+    indices = np.arange(len(targets))
+
+    train_indices, val_indices = train_test_split(
+        indices,
+        test_size=val_ratio,
+        random_state=seed,
+        shuffle=True,
+        stratify=targets,
+    )
+
+    train_dataset = Subset(full_train_aug, train_indices)
+    val_dataset = Subset(full_train_eval, val_indices)
+
+    print(f"\nTrain samples: {len(train_dataset)}")
+    print(f"Val samples:   {len(val_dataset)}")
+    print(f"Test samples:  {len(test_dataset)}")
+
+    # -------------------------
+    # DataLoaders
+    # -------------------------
+    train_loader = DataLoader(
+        train_dataset,
         batch_size=batch_size,
+        shuffle=True,
         num_workers=num_workers,
-        train_tfms=train_tfms,
-        val_tfms=val_tfms,
+        pin_memory=True,
+        drop_last=False,
     )
 
-    # ---- MODEL ----
-    encoder, predictor = init_model(
-        device=device,
-        patch_size=patch_size,
-        crop_size=crop_size,
-        pred_depth=pred_depth,
-        pred_emb_dim=pred_emb_dim,
-        model_name=model_name,
-    )
-    target_encoder = copy.deepcopy(encoder)
-
-    encoder, predictor, target_encoder = load_checkpoint(
-        device=device,
-        r_path=jepa_path,
-        encoder=encoder,
-        predictor=predictor,
-        target_encoder=target_encoder,
+    val_loader = DataLoader(
+        val_dataset,
+        batch_size=batch_size,
+        shuffle=False,
+        num_workers=num_workers,
+        pin_memory=True,
+        drop_last=False,
     )
 
-    model = TwoEncoderClassifier(encoder, 768, 10)
+    test_loader = DataLoader(
+        test_dataset,
+        batch_size=batch_size,
+        shuffle=False,
+        num_workers=num_workers,
+        pin_memory=True,
+        drop_last=False,
+    )
+
+    class_weights = compute_class_weights(
+        dataset=full_train_aug,
+        indices=train_indices,
+        num_classes=num_classes,
+    ).to(device)
+    criterion = nn.CrossEntropyLoss(weight=class_weights)
+
     model = model.to(device)
 
-    # ---- LOSS / OPTIM ----
-    class_weights = get_class_weights(train_ds).to(device)  # class-balance loss
-    criterion = nn.CrossEntropyLoss(weight=class_weights)
-    optimizer = optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
-    scheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=num_epochs)
+    optimizer = torch.optim.AdamW(
+        model.parameters(),
+        lr=lr,
+        weight_decay=weight_decay,
+    )
 
-    # ---- EVAL ----
-    evaluator = ClassificationEvaluator()
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+        optimizer,
+        T_max=epochs,
+    )
 
-    # ---- TRAIN LOOP ----
-    early_stopper = EarlyStopping(patience=patience)
-    best_model = copy.deepcopy(model.state_dict())
-    best_val_acc = 0.0
+    # -- train loop
+    best_val_acc = -1.0
+    history = []
 
-    losses = {}
-    epochs_no_improve = 0
+    for epoch in range(1, epochs + 1):
+        print(f"\nEpoch [{epoch}/{epochs}]", flush=True)
 
-    for epoch in tqdm(range(num_epochs)):
-        t0 = time.time()
-        train_loss, train_acc = run_epoch(
-            model,
-            train_loader,
-            criterion,
-            optimizer,
-            train=True,
-        )
-        val_loss, val_acc = run_epoch(
-            model,
-            val_loader,
-            criterion,
-            optimizer,
-            train=False,
+        train_loss, train_acc = train_one_epoch(
+            model=model,
+            loader=train_loader,
+            criterion=criterion,
+            optimizer=optimizer,
+            device=device,
         )
 
-        losses[epoch] = {"train_loss": train_loss, "val_loss": val_loss}
-
-        metrics, cm = evaluator.evaluate(
+        val_loss, val_acc = evaluate_loss_acc(
             model=model,
             loader=val_loader,
-            averages=["macro", "micro"],
+            criterion=criterion,
+            device=device,
         )
-
-        val_acc = metrics["accuracy"]
-        val_prec = metrics["precision_micro"]
-        val_rec = metrics["recall_micro"]
-        val_f1 = metrics["f1_micro"]
-        val_prec_macro = metrics["precision_macro"]
-        val_rec_macro = metrics["recall_macro"]
-        val_f1_macro = metrics["f1_macro"]
 
         scheduler.step()
 
-        if val_acc > best_val_acc:
-            best_val_acc = val_acc
-            best_model = copy.deepcopy(model.state_dict())
-            epochs_no_improve = 0
-            print(f"New best val acc: {best_val_acc:.{precision}f} - saving model.")
-        else:
-            epochs_no_improve += 1
+        current_lr = optimizer.param_groups[0]["lr"]
+
+        epoch_log = {
+            "epoch": epoch,
+            "lr": current_lr,
+            "train_loss": train_loss,
+            "train_acc": train_acc,
+            "val_loss": val_loss,
+            "val_acc": val_acc,
+        }
+
+        history.append(epoch_log)
+
         print(
-            f"Epoch {epoch+1}/{num_epochs} | "
-            f"train loss {train_loss:.{precision}f} acc {train_acc:.{precision}f} | "
-            f"val loss {val_loss:.{precision}f} acc {val_acc:.{precision}f} | "
-            f"P {val_prec:.{precision}f} R {val_rec:.{precision}f} F1 {val_f1:.{precision}f} | "
-            f"macro P {val_prec_macro:.{precision}f} R {val_rec_macro:.{precision}f} F1 {val_f1_macro:.{precision}f} | "
-            f"{time.time()-t0:.4f}s"
+            f"train_loss={train_loss:.4f} | "
+            f"train_acc={train_acc:.4f} | "
+            f"val_loss={val_loss:.4f} | "
+            f"val_acc={val_acc:.4f} | "
+            f"lr={current_lr:.6e}",
+            flush=True,
         )
 
-        if early_stopper.should_stop and epoch >= 10:
-            print(f"Early stopping at epoch {epoch+1}")
-            break
+        if val_acc > best_val_acc:
+            best_val_acc = val_acc
 
-    # Loss plotting
-    plt.figure(figsize=(10, 5))
-    plt.plot([losses[i]["train_loss"] for i in range(num_epochs)], label="Train Loss")
-    plt.plot([losses[i]["val_loss"] for i in range(num_epochs)], label="Val Loss")
-    plt.xlabel("Epoch")
-    plt.ylabel("Loss")
-    plt.legend()
-    plt.title("Training and Val Loss")
-    plt.savefig(run_dir / "loss_plot.png")
+            torch.save(
+                {
+                    "epoch": epoch,
+                    "model_state_dict": model.state_dict(),
+                    "optimizer_state_dict": optimizer.state_dict(),
+                    "scheduler_state_dict": scheduler.state_dict(),
+                    "best_val_acc": best_val_acc,
+                    "class_names": class_names,
+                    "train_indices": train_indices.tolist(),
+                    "val_indices": val_indices.tolist(),
+                    "config": {
+                        "data_root": str(data_root),
+                        "img_size": img_size,
+                        "val_ratio": val_ratio,
+                        "epochs": epochs,
+                        "batch_size": batch_size,
+                        "lr": lr,
+                        "weight_decay": weight_decay,
+                        "seed": seed,
+                    },
+                },
+                best_ckpt_path,
+            )
 
-    # Load best model
-    model.load_state_dict(best_model)
+            print(f"Saved new best model: val_acc={best_val_acc:.4f}", flush=True)
 
-    # ---- EVALUATION ----
-    test_loss, test_acc = run_epoch(
-        model,
-        test_loader,
-        criterion,
-        optimizer,
-        train=False,
-    )
-    logger.info(f"Best val acc: {best_val_acc:.{precision}f}")
-    logger.info(
-        f"Test loss: {test_loss:.{precision}f} | Test acc: {test_acc:.{precision}f}"
-    )
+        with open(output_dir / "history.json", "w") as f:
+            json.dump(history, f, indent=2)
 
-    torch.save(
-        {"model_state": model.state_dict(), "classes": train_ds.classes},
-        run_dir / "model.pth",
-    )
-    logger.info(f"Saved to {run_dir}")
+        save_training_plots(history, output_dir)
 
-    # Save detailed classification report
-    metrics, cm = evaluator.evaluate(
-        model,
-        test_loader,
-        results_path=run_dir,
+    print("\nLoading best checkpoint...")
+    ckpt = torch.load(best_ckpt_path, map_location=device)
+    model.load_state_dict(ckpt["model_state_dict"])
+
+    print(f"Best epoch: {ckpt['epoch']}")
+    print(f"Best val accuracy: {ckpt['best_val_acc']:.4f}")
+
+    evaluator = ClassificationEvaluator(device=device)
+
+    test_metrics, test_cm = evaluator.evaluate(
+        model=model,
+        loader=test_loader,
+        averages=["macro", "micro"],
+        results_path=str(final_metrics_dir),
         save_confusion=True,
     )
 
-    plot_confusion_matrix(
-        cm,
-        class_names=test_ds.classes,
-        normalize=False,
-        title="Confusion Matrix - Test Set",
-        save_path=run_dir / "cm.png",
-    )
+    print("\n========== Test metrics ==========")
+    for k, v in test_metrics.items():
+        print(f"{k}: {v}")
 
-    logger.info("Evaluation complete.")
+    print("\nConfusion matrix:")
+    print(test_cm)
 
+    return {
+        "model": model,
+        "best_ckpt_path": str(best_ckpt_path),
+        "history": history,
+        "test_metrics": test_metrics,
+        "test_confusion_matrix": test_cm,
+        "class_names": class_names,
+    }
 
+seeds = [1428, 6672, 4367, 1764, 625, 6211, 8785, 9213]
 for seed in seeds:
-    logger.info(f"=== Running seed {seed} ===")
-    run_seed(seed)
+    encoder = init_model(
+        args.device, args.pretrained, args.model_name, args.patch_size, args.res
+    )
+    model = FusionVitEff(vit_encoder=encoder, num_classes=10)
+    results = train_fusion_vit_eff(
+        model=model,
+        data_root="/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112",
+        output_dir=args.output_dir + f"_{seed}",
+        img_size=224,
+        val_ratio=0.1,
+        epochs=100,
+        batch_size=128,
+        lr=3e-4,
+        weight_decay=1e-4,
+        num_workers=0,
+        seed=seed,
+        use_amp=True,
+    )

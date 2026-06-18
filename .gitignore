@@ -2,3 +2,9 @@ data/
 weights/
 __pycache__/
 .ipynb_checkpoints/
+logs/
+.gitignore
+.vscode/
+/*.sh
+*.pth.tar
+*.pt
