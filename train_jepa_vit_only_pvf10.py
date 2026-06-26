@@ -49,7 +49,6 @@ def get_args():
 
     parser.add_argument("--epochs", type=int, default=100)
     parser.add_argument("--batch-size", type=int, default=128)
-    parser.add_argument("--lr", type=float, default=3e-4)
     parser.add_argument("--weight-decay", type=float, default=1e-4)
 
     parser.add_argument("--val-ratio", type=float, default=0.1)
@@ -60,7 +59,34 @@ def get_args():
     parser.add_argument("--vit-dim", type=int, default=768)
 
     parser.add_argument("--use-amp", action="store_true")
-    parser.add_argument("--freeze-vit", action="store_true")
+
+    # Two-stage fine-tuning
+    # Stage 1: freeze ViT and train classifier head only.
+    # Stage 2: unfreeze ViT and fine-tune the full model.
+    parser.add_argument(
+        "--head-epochs",
+        type=int,
+        default=10,
+        help="Number of first-stage epochs where only the classifier head is trained.",
+    )
+    parser.add_argument(
+        "--head-lr",
+        type=float,
+        default=3e-4,
+        help="Learning rate for classifier-head-only training.",
+    )
+    parser.add_argument(
+        "--finetune-lr",
+        type=float,
+        default=1e-5,
+        help="Learning rate for the ViT encoder during full fine-tuning.",
+    )
+    parser.add_argument(
+        "--classifier-lr",
+        type=float,
+        default=3e-4,
+        help="Learning rate for the classifier head during full fine-tuning.",
+    )
 
     return parser.parse_args()
 
@@ -243,6 +269,41 @@ def train_one_epoch(model, loader, criterion, optimizer, device, scaler=None):
     return avg_loss, avg_acc
 
 
+def set_vit_trainable(model, trainable):
+    for p in model.vit.parameters():
+        p.requires_grad = trainable
+
+
+def count_trainable_parameters(model):
+    return sum(p.numel() for p in model.parameters() if p.requires_grad)
+
+
+def build_stage1_optimizer(model, head_lr, weight_decay):
+    # ViT is frozen, so only classifier parameters are optimized.
+    return torch.optim.AdamW(
+        model.classifier.parameters(),
+        lr=head_lr,
+        weight_decay=weight_decay,
+    )
+
+
+def build_stage2_optimizer(model, finetune_lr, classifier_lr, weight_decay):
+    # ViT usually needs a smaller LR than the newly-added classifier head.
+    return torch.optim.AdamW(
+        [
+            {
+                "params": model.vit.parameters(),
+                "lr": finetune_lr,
+            },
+            {
+                "params": model.classifier.parameters(),
+                "lr": classifier_lr,
+            },
+        ],
+        weight_decay=weight_decay,
+    )
+
+
 @torch.no_grad()
 def evaluate_loss_acc(model, loader, criterion, device):
     model.eval()
@@ -330,8 +391,11 @@ def train_vit_only(
     img_size=224,
     val_ratio=0.1,
     epochs=100,
+    head_epochs=10,
     batch_size=128,
-    lr=3e-4,
+    head_lr=3e-4,
+    finetune_lr=1e-5,
+    classifier_lr=3e-4,
     weight_decay=1e-4,
     num_workers=0,
     seed=42,
@@ -449,15 +513,29 @@ def train_vit_only(
 
     model = model.to(device)
 
-    optimizer = torch.optim.AdamW(
-        filter(lambda p: p.requires_grad, model.parameters()),
-        lr=lr,
+    if head_epochs < 0:
+        raise ValueError("head_epochs must be >= 0")
+
+    if head_epochs > epochs:
+        raise ValueError("head_epochs must be <= epochs")
+
+    # Start with classifier-head-only training.
+    set_vit_trainable(model, trainable=False)
+    optimizer = build_stage1_optimizer(
+        model=model,
+        head_lr=head_lr,
         weight_decay=weight_decay,
     )
-
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
         optimizer,
-        T_max=epochs,
+        T_max=max(head_epochs, 1),
+    )
+
+    print(
+        f"\nStage 1: classifier head only for {head_epochs} epoch(s) | "
+        f"head_lr={head_lr:.6e} | "
+        f"trainable_params={count_trainable_parameters(model)}",
+        flush=True,
     )
 
     scaler = (
@@ -470,7 +548,28 @@ def train_vit_only(
     history = []
 
     for epoch in range(1, epochs + 1):
-        print(f"\nEpoch [{epoch}/{epochs}]", flush=True)
+        if epoch == head_epochs + 1:
+            set_vit_trainable(model, trainable=True)
+            optimizer = build_stage2_optimizer(
+                model=model,
+                finetune_lr=finetune_lr,
+                classifier_lr=classifier_lr,
+                weight_decay=weight_decay,
+            )
+            scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+                optimizer,
+                T_max=max(epochs - head_epochs, 1),
+            )
+            print(
+                f"\nStage 2: full fine-tuning from epoch {epoch} | "
+                f"vit_lr={finetune_lr:.6e} | "
+                f"classifier_lr={classifier_lr:.6e} | "
+                f"trainable_params={count_trainable_parameters(model)}",
+                flush=True,
+            )
+
+        stage = "head_only" if epoch <= head_epochs else "full_finetune"
+        print(f"\nEpoch [{epoch}/{epochs}] | stage={stage}", flush=True)
 
         train_loss, train_acc = train_one_epoch(
             model=model,
@@ -490,11 +589,16 @@ def train_vit_only(
 
         scheduler.step()
 
-        current_lr = optimizer.param_groups[0]["lr"]
+        current_lrs = [group["lr"] for group in optimizer.param_groups]
+        lr_log = {
+            f"group_{i}": lr_value
+            for i, lr_value in enumerate(current_lrs)
+        }
 
         epoch_log = {
             "epoch": epoch,
-            "lr": current_lr,
+            "stage": stage,
+            "lrs": lr_log,
             "train_loss": train_loss,
             "train_acc": train_acc,
             "val_loss": val_loss,
@@ -508,7 +612,7 @@ def train_vit_only(
             f"train_acc={train_acc:.4f} | "
             f"val_loss={val_loss:.4f} | "
             f"val_acc={val_acc:.4f} | "
-            f"lr={current_lr:.6e}",
+            f"lrs={[f'{lr_value:.6e}' for lr_value in current_lrs]}",
             flush=True,
         )
 
@@ -530,8 +634,11 @@ def train_vit_only(
                         "img_size": img_size,
                         "val_ratio": val_ratio,
                         "epochs": epochs,
+                        "head_epochs": head_epochs,
                         "batch_size": batch_size,
-                        "lr": lr,
+                        "head_lr": head_lr,
+                        "finetune_lr": finetune_lr,
+                        "classifier_lr": classifier_lr,
                         "weight_decay": weight_decay,
                         "seed": seed,
                     },
@@ -605,7 +712,7 @@ def main():
         vit_dim=args.vit_dim,
         hidden_dim=512,
         dropout=args.dropout,
-        freeze_vit=args.freeze_vit,
+        freeze_vit=True,
     )
 
     train_vit_only(
@@ -615,8 +722,11 @@ def main():
         img_size=args.res,
         val_ratio=args.val_ratio,
         epochs=args.epochs,
+        head_epochs=args.head_epochs,
         batch_size=args.batch_size,
-        lr=args.lr,
+        head_lr=args.head_lr,
+        finetune_lr=args.finetune_lr,
+        classifier_lr=args.classifier_lr,
         weight_decay=args.weight_decay,
         num_workers=args.num_workers,
         seed=args.seed,

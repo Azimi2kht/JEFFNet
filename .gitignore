@@ -1,5 +1,6 @@
 data/
 weights/
+wandb/
 __pycache__/
 .ipynb_checkpoints/
 logs/

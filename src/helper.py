@@ -289,3 +289,42 @@ def seed_everything(seed: int):
 
     # For PyTorch >= 1.8
     torch.use_deterministic_algorithms(True, warn_only=True)
+
+
+def save_training_plots(history, output_dir):
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    epochs = [h["epoch"] for h in history]
+
+    train_loss = [h["train_loss"] for h in history]
+    val_loss = [h["val_loss"] for h in history]
+
+    train_acc = [h["train_acc"] for h in history]
+    val_acc = [h["val_acc"] for h in history]
+
+    # Loss plot
+    plt.figure(figsize=(8, 5))
+    plt.plot(epochs, train_loss, label="Train loss")
+    plt.plot(epochs, val_loss, label="Validation loss")
+    plt.xlabel("Epoch")
+    plt.ylabel("Loss")
+    plt.title("Training and validation loss")
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(output_dir / "loss_curve.png", dpi=300)
+    plt.close()
+
+    # Accuracy plot
+    plt.figure(figsize=(8, 5))
+    plt.plot(epochs, train_acc, label="Train accuracy")
+    plt.plot(epochs, val_acc, label="Validation accuracy")
+    plt.xlabel("Epoch")
+    plt.ylabel("Accuracy")
+    plt.title("Training and validation accuracy")
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(output_dir / "accuracy_curve.png", dpi=300)
+    plt.close()

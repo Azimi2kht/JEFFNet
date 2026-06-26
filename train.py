@@ -1,11 +1,8 @@
 import argparse
 import json
 import logging
-import os
-import random
 from pathlib import Path
 
-import matplotlib.pyplot as plt
 import numpy as np
 import timm
 import torch
@@ -13,9 +10,10 @@ import torch.nn as nn
 from sklearn.model_selection import train_test_split
 from torch.utils.data import DataLoader, Subset
 from torchvision import datasets, transforms
-from tqdm import tqdm
 
 import StoP.src.deit as deit
+import wandb
+from src.helper import save_training_plots
 from utils.evaluation import ClassificationEvaluator
 from utils.reproduce import set_seed
 
@@ -50,6 +48,9 @@ parser.add_argument(
     "--pretrained", type=str, help="path to pretrained model", default=""
 )
 parser.add_argument(
+    "--use-pretrained-eff", action="store_true", help="Use pretrained EfficientNetV2-S weights"
+)
+parser.add_argument(
     "--device", type=str, default="cuda:0", help="device to run script on"
 )
 parser.add_argument(
@@ -72,6 +73,39 @@ parser.add_argument(
 )
 parser.add_argument(
     "--output-dir", type=str, help="directory for the results and outputs"
+)
+parser.add_argument("--seeds", type=int, nargs="+", help="Seeds for running")
+
+parser.add_argument(
+    "--freeze-epochs",
+    type=int,
+    default=10,
+    help="Number of initial epochs where ViT and EfficientNet are frozen",
+)
+
+parser.add_argument(
+    "--encoder-lr",
+    type=float,
+    default=1e-5,
+    help="Learning rate for ViT and EfficientNet after unfreezing",
+)
+
+parser.add_argument(
+    "--head-lr",
+    type=float,
+    default=3e-4,
+    help="Learning rate for projectors, scalers, and classifier",
+)
+parser.add_argument(
+    "--epochs",
+    type=int,
+    default=100,
+    help="Total number of epochs including freeze-epochs",
+)
+parser.add_argument(
+    "--batch-size",
+    type=int,
+    default=128,
 )
 
 args = parser.parse_args()
@@ -124,13 +158,14 @@ class FusionVitEff(nn.Module):
         self,
         vit_encoder,
         num_classes,
-        effnet_name="tf_efficientnetv2_s.in21k",
+        effnet_name="tf_efficientnetv2_s",
         vit_dim=768,
         proj_dim=512,
         hidden_dim=512,
         dropout=0.2,
         freeze_vit=False,
         freeze_effnet=False,
+        use_pretrained_eff=False,
     ):
         super().__init__()
 
@@ -159,7 +194,7 @@ class FusionVitEff(nn.Module):
         # EfficientNetV2-S branch
         self.effnet = timm.create_model(
             effnet_name,
-            pretrained=True,
+            pretrained=use_pretrained_eff,
             num_classes=0,
             global_pool="avg",
         )
@@ -311,43 +346,50 @@ def compute_class_weights(dataset, indices, num_classes):
     return weights
 
 
-def save_training_plots(history, output_dir):
-    output_dir = Path(output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
+def set_encoder_trainable(model, trainable: bool):
+    for p in model.vit.parameters():
+        p.requires_grad = trainable
 
-    epochs = [h["epoch"] for h in history]
+    for p in model.effnet.parameters():
+        p.requires_grad = trainable
 
-    train_loss = [h["train_loss"] for h in history]
-    val_loss = [h["val_loss"] for h in history]
 
-    train_acc = [h["train_acc"] for h in history]
-    val_acc = [h["val_acc"] for h in history]
+def make_staged_optimizer(model, encoder_lr, head_lr, weight_decay):
+    """
+    Creates an optimizer with different learning rates:
 
-    # Loss plot
-    plt.figure(figsize=(8, 5))
-    plt.plot(epochs, train_loss, label="Train loss")
-    plt.plot(epochs, val_loss, label="Validation loss")
-    plt.xlabel("Epoch")
-    plt.ylabel("Loss")
-    plt.title("Training and validation loss")
-    plt.legend()
-    plt.grid(True)
-    plt.tight_layout()
-    plt.savefig(output_dir / "loss_curve.png", dpi=300)
-    plt.close()
+    - ViT encoder: encoder_lr
+    - EfficientNet encoder: encoder_lr
+    - projectors/scalers/classifier: head_lr
+    """
 
-    # Accuracy plot
-    plt.figure(figsize=(8, 5))
-    plt.plot(epochs, train_acc, label="Train accuracy")
-    plt.plot(epochs, val_acc, label="Validation accuracy")
-    plt.xlabel("Epoch")
-    plt.ylabel("Accuracy")
-    plt.title("Training and validation accuracy")
-    plt.legend()
-    plt.grid(True)
-    plt.tight_layout()
-    plt.savefig(output_dir / "accuracy_curve.png", dpi=300)
-    plt.close()
+    encoder_params = list(model.vit.parameters()) + list(model.effnet.parameters())
+
+    head_params = (
+        list(model.vit_projector.parameters())
+        + list(model.vit_scaler.parameters())
+        + list(model.eff_projector.parameters())
+        + list(model.eff_scaler.parameters())
+        + list(model.classifier.parameters())
+    )
+
+    optimizer = torch.optim.AdamW(
+        [
+            {
+                "params": encoder_params,
+                "lr": encoder_lr,
+                "name": "encoders",
+            },
+            {
+                "params": head_params,
+                "lr": head_lr,
+                "name": "heads",
+            },
+        ],
+        weight_decay=weight_decay,
+    )
+
+    return optimizer
 
 
 # Main training function
@@ -359,11 +401,14 @@ def train_fusion_vit_eff(
     val_ratio=0.1,
     epochs=100,
     batch_size=64,
-    lr=3e-4,
+    freeze_epochs=10,
+    encoder_lr=1e-5,
+    head_lr=3e-4,
     weight_decay=1e-4,
     num_workers=0,
     seed=None,
     use_amp=True,
+    wandb_run=None,
 ):
     set_seed(seed)
 
@@ -388,7 +433,7 @@ def train_fusion_vit_eff(
             transforms.Resize((img_size, img_size)),
             transforms.RandomHorizontalFlip(p=0.5),
             transforms.RandomVerticalFlip(p=0.5),
-            transforms.ColorJitter(brightness=0.5),
+            transforms.ColorJitter(brightness=0.6),
             transforms.ToTensor(),
             transforms.Normalize(
                 mean=[0.485, 0.456, 0.406],
@@ -490,9 +535,13 @@ def train_fusion_vit_eff(
 
     model = model.to(device)
 
-    optimizer = torch.optim.AdamW(
-        model.parameters(),
-        lr=lr,
+    # Stage 1 starts with frozen encoders
+    set_encoder_trainable(model, trainable=False)
+
+    optimizer = make_staged_optimizer(
+        model=model,
+        encoder_lr=encoder_lr,
+        head_lr=head_lr,
         weight_decay=weight_decay,
     )
 
@@ -504,9 +553,21 @@ def train_fusion_vit_eff(
     # -- train loop
     best_val_acc = -1.0
     history = []
-
     for epoch in range(1, epochs + 1):
-        print(f"\nEpoch [{epoch}/{epochs}]", flush=True)
+        if epoch == 1:
+            print("\nStage 1: frozen ViT + EfficientNet encoders", flush=True)
+            set_encoder_trainable(model, trainable=False)
+
+        if epoch == freeze_epochs + 1:
+            print("\nStage 2: unfreezing ViT + EfficientNet encoders", flush=True)
+            set_encoder_trainable(model, trainable=True)
+
+        if epoch <= freeze_epochs:
+            stage = "frozen_encoders"
+        else:
+            stage = "full_finetuning"
+
+        print(f"\nEpoch [{epoch}/{epochs}] | stage={stage}", flush=True)
 
         train_loss, train_acc = train_one_epoch(
             model=model,
@@ -525,25 +586,32 @@ def train_fusion_vit_eff(
 
         scheduler.step()
 
-        current_lr = optimizer.param_groups[0]["lr"]
+        encoder_current_lr = optimizer.param_groups[0]["lr"]
+        head_current_lr = optimizer.param_groups[1]["lr"]
 
         epoch_log = {
             "epoch": epoch,
-            "lr": current_lr,
+            "stage": stage,
+            "encoder_lr": encoder_current_lr,
+            "head_lr": head_current_lr,
             "train_loss": train_loss,
             "train_acc": train_acc,
             "val_loss": val_loss,
             "val_acc": val_acc,
         }
+        if wandb_run is not None:
+            wandb_run.log(epoch_log, step=epoch)
 
         history.append(epoch_log)
 
         print(
+            f"stage={stage} | "
             f"train_loss={train_loss:.4f} | "
             f"train_acc={train_acc:.4f} | "
             f"val_loss={val_loss:.4f} | "
             f"val_acc={val_acc:.4f} | "
-            f"lr={current_lr:.6e}",
+            f"encoder_lr={encoder_current_lr:.6e} | "
+            f"head_lr={head_current_lr:.6e}",
             flush=True,
         )
 
@@ -566,7 +634,9 @@ def train_fusion_vit_eff(
                         "val_ratio": val_ratio,
                         "epochs": epochs,
                         "batch_size": batch_size,
-                        "lr": lr,
+                        "freeze_epochs": freeze_epochs,
+                        "encoder_lr": encoder_lr,
+                        "head_lr": head_lr,
                         "weight_decay": weight_decay,
                         "seed": seed,
                     },
@@ -602,6 +672,8 @@ def train_fusion_vit_eff(
     for k, v in test_metrics.items():
         print(f"{k}: {v}")
 
+    if wandb_run is not None:
+        wandb_run.log({f"test/{k}": v for k, v in test_metrics.items()})
     print("\nConfusion matrix:")
     print(test_cm)
 
@@ -614,23 +686,46 @@ def train_fusion_vit_eff(
         "class_names": class_names,
     }
 
-seeds = [1428, 6672, 4367, 1764, 625, 6211, 8785, 9213]
-for seed in seeds:
-    encoder = init_model(
-        args.device, args.pretrained, args.model_name, args.patch_size, args.res
-    )
-    model = FusionVitEff(vit_encoder=encoder, num_classes=10)
-    results = train_fusion_vit_eff(
-        model=model,
-        data_root="/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112",
-        output_dir=args.output_dir + f"_{seed}",
-        img_size=224,
-        val_ratio=0.1,
-        epochs=100,
-        batch_size=128,
-        lr=3e-4,
-        weight_decay=1e-4,
-        num_workers=0,
-        seed=seed,
-        use_amp=True,
-    )
+
+project = "Solar-Panel-Defect-Classification"
+for seed in args.seeds:
+    run_name = f"{Path(args.output_dir).name}_seed_{seed}"
+    with wandb.init(
+        project=project,
+        name=run_name,
+        config={
+            "seed": seed,
+            "epochs": args.epochs,
+            "freeze_epochs": args.freeze_epochs,
+            "encoder_lr": args.encoder_lr,
+            "head_lr": args.head_lr,
+            "batch_size": args.batch_size,
+            "pretrained": args.pretrained,
+            "model_name": args.model_name,
+            "patch_size": args.patch_size,
+            "res": args.res,
+            "output_dir": args.output_dir,
+        },
+    ) as run:
+
+        encoder = init_model(
+            args.device, args.pretrained, args.model_name, args.patch_size, args.res
+        )
+        model = FusionVitEff(vit_encoder=encoder, num_classes=10, use_pretrained_eff=args.use_pretrained_eff,)
+        results = train_fusion_vit_eff(
+            model=model,
+            data_root="/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112",
+            output_dir=args.output_dir + f"_{seed}",
+            img_size=224,
+            val_ratio=0.1,
+            epochs=args.epochs,
+            freeze_epochs=args.freeze_epochs,
+            encoder_lr=args.encoder_lr,
+            head_lr=args.head_lr,
+            batch_size=args.batch_size,
+            weight_decay=1e-4,
+            num_workers=0,
+            seed=seed,
+            use_amp=True,
+            wandb_run=run,
+        )
