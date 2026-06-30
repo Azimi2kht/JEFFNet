@@ -40,6 +40,13 @@ parser.add_argument(
     default="",
     help="whether to preload embs if possible",
 )
+parser.add_argument(
+    "--dataset-layout",
+    type=str,
+    default="split",
+    choices=["split", "flat"],
+    help="'split' for root/train and root/test; 'flat' for class folders directly under root",
+)
 parser.add_argument("--fname", type=str, default="", help="model architecture")
 parser.add_argument(
     "--model-name", type=str, default="deit_base", help="model architecture"
@@ -60,7 +67,7 @@ parser.add_argument(
     help="whether to standardize images before feeding to nework",
 )
 parser.add_argument(
-    "--root-path", type=str, default="/datasets01/", help="root directory to data"
+    "--root-path", type=str, default="", help="root directory to data"
 )
 parser.add_argument(
     "--image-folder",
@@ -391,11 +398,91 @@ def make_staged_optimizer(model, encoder_lr, head_lr, weight_decay):
 
     return optimizer
 
+def build_datasets_and_splits(
+    data_root,
+    train_transform,
+    eval_transform,
+    val_ratio=0.1,
+    test_ratio=0.1,
+    seed=None,
+    dataset_layout="split",
+):
+    data_root = Path(data_root)
+
+    if dataset_layout == "split":
+        train_dir = data_root / "train"
+        test_dir = data_root / "test"
+
+        full_train_aug = datasets.ImageFolder(root=str(train_dir), transform=train_transform)
+        full_train_eval = datasets.ImageFolder(root=str(train_dir), transform=eval_transform)
+        test_dataset = datasets.ImageFolder(root=str(test_dir), transform=eval_transform)
+
+        targets = np.array(full_train_aug.targets)
+        indices = np.arange(len(targets))
+
+        train_indices, val_indices = train_test_split(
+            indices,
+            test_size=val_ratio,
+            random_state=seed,
+            shuffle=True,
+            stratify=targets,
+        )
+
+        train_dataset = Subset(full_train_aug, train_indices)
+        val_dataset = Subset(full_train_eval, val_indices)
+
+        class_weight_base_dataset = full_train_aug
+        class_weight_indices = train_indices
+
+    elif dataset_layout == "flat":
+        full_aug = datasets.ImageFolder(root=str(data_root), transform=train_transform)
+        full_eval = datasets.ImageFolder(root=str(data_root), transform=eval_transform)
+
+        targets = np.array(full_aug.targets)
+        indices = np.arange(len(targets))
+
+        trainval_indices, test_indices = train_test_split(
+            indices,
+            test_size=test_ratio,
+            random_state=seed,
+            shuffle=True,
+            stratify=targets,
+        )
+
+        trainval_targets = targets[trainval_indices]
+
+        train_indices, val_indices = train_test_split(
+            trainval_indices,
+            test_size=val_ratio,
+            random_state=seed,
+            shuffle=True,
+            stratify=trainval_targets,
+        )
+
+        train_dataset = Subset(full_aug, train_indices)
+        val_dataset = Subset(full_eval, val_indices)
+        test_dataset = Subset(full_eval, test_indices)
+
+        class_weight_base_dataset = full_aug
+        class_weight_indices = train_indices
+
+    else:
+        raise ValueError(f"Unknown dataset_layout: {dataset_layout}")
+
+    return (
+        train_dataset,
+        val_dataset,
+        test_dataset,
+        class_weight_base_dataset,
+        class_weight_indices,
+        class_weight_base_dataset.classes,
+    )
+
 
 # Main training function
 def train_fusion_vit_eff(
     model,
-    data_root="/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112",
+    data_root=None,
     output_dir="./runs/fusion_vit_eff",
     img_size=224,
     val_ratio=0.1,
@@ -409,6 +496,8 @@ def train_fusion_vit_eff(
     seed=None,
     use_amp=True,
     wandb_run=None,
+    dataset_layout="split",
+    test_ratio=0.1,
 ):
     set_seed(seed)
 
@@ -433,7 +522,7 @@ def train_fusion_vit_eff(
             transforms.Resize((img_size, img_size)),
             transforms.RandomHorizontalFlip(p=0.5),
             transforms.RandomVerticalFlip(p=0.5),
-            transforms.ColorJitter(brightness=0.5),
+            # transforms.ColorJitter(brightness=0.5),
             transforms.ToTensor(),
             transforms.Normalize(
                 mean=[0.485, 0.456, 0.406],
@@ -453,45 +542,26 @@ def train_fusion_vit_eff(
         ]
     )
 
-    full_train_aug = datasets.ImageFolder(
-        root=str(train_dir),
-        transform=train_transform,
+    (
+        train_dataset,
+        val_dataset,
+        test_dataset,
+        class_weight_base_dataset,
+        class_weight_indices,
+        class_names,
+    ) = build_datasets_and_splits(
+        data_root=data_root,
+        train_transform=train_transform,
+        eval_transform=eval_transform,
+        val_ratio=val_ratio,
+        test_ratio=test_ratio,
+        seed=seed,
+        dataset_layout=dataset_layout,
     )
 
-    full_train_eval = datasets.ImageFolder(
-        root=str(train_dir),
-        transform=eval_transform,
-    )
-
-    test_dataset = datasets.ImageFolder(
-        root=str(test_dir),
-        transform=eval_transform,
-    )
-
-    class_names = full_train_aug.classes
     num_classes = len(class_names)
 
-    print("Classes:")
-    for i, cls in enumerate(class_names):
-        print(f"{i}: {cls}")
-
-    # -------------------------
-    # Stratified train/val split
-    # -------------------------
-    targets = np.array(full_train_aug.targets)
-    indices = np.arange(len(targets))
-
-    train_indices, val_indices = train_test_split(
-        indices,
-        test_size=val_ratio,
-        random_state=seed,
-        shuffle=True,
-        stratify=targets,
-    )
-
-    train_dataset = Subset(full_train_aug, train_indices)
-    val_dataset = Subset(full_train_eval, val_indices)
-
+    print("class names:", class_names)
     print(f"\nTrain samples: {len(train_dataset)}")
     print(f"Val samples:   {len(val_dataset)}")
     print(f"Test samples:  {len(test_dataset)}")
@@ -527,8 +597,8 @@ def train_fusion_vit_eff(
     )
 
     class_weights = compute_class_weights(
-        dataset=full_train_aug,
-        indices=train_indices,
+        dataset=class_weight_base_dataset,
+        indices=class_weight_indices,
         num_classes=num_classes,
     ).to(device)
     criterion = nn.CrossEntropyLoss(weight=class_weights)
@@ -626,8 +696,6 @@ def train_fusion_vit_eff(
                     "scheduler_state_dict": scheduler.state_dict(),
                     "best_val_acc": best_val_acc,
                     "class_names": class_names,
-                    "train_indices": train_indices.tolist(),
-                    "val_indices": val_indices.tolist(),
                     "config": {
                         "data_root": str(data_root),
                         "img_size": img_size,
@@ -639,6 +707,8 @@ def train_fusion_vit_eff(
                         "head_lr": head_lr,
                         "weight_decay": weight_decay,
                         "seed": seed,
+                        "dataset_layout": dataset_layout,
+                        "test_ratio": test_ratio,
                     },
                 },
                 best_ckpt_path,
@@ -711,13 +781,23 @@ for seed in args.seeds:
         encoder = init_model(
             args.device, args.pretrained, args.model_name, args.patch_size, args.res
         )
-        model = FusionVitEff(vit_encoder=encoder, num_classes=10, use_pretrained_eff=args.use_pretrained_eff,)
+        tmp_dataset = datasets.ImageFolder(root=str(Path(args.root_path) / args.image_folder))
+        num_classes = len(tmp_dataset.classes)
+
+        model = FusionVitEff(
+            vit_encoder=encoder,
+            num_classes=num_classes,
+            use_pretrained_eff=args.use_pretrained_eff,
+        )
+
         results = train_fusion_vit_eff(
             model=model,
-            data_root="/scratch/project_2017015/hamid/JEFFNet/data/PVF_10_112x112",
+            data_root=str(Path(args.root_path) / args.image_folder),
             output_dir=args.output_dir + f"_{seed}",
             img_size=224,
             val_ratio=0.1,
+            test_ratio=0.1,
+            dataset_layout=args.dataset_layout,
             epochs=args.epochs,
             freeze_epochs=args.freeze_epochs,
             encoder_lr=args.encoder_lr,

@@ -1,0 +1,196 @@
+{
+  "root_or_prefix": "/scratch/project_2017015/hamid/JEFFNet/runs/fusion_vit-b_effv2s_staged-finetune_10epoch-ISM-10run",
+  "num_processed_runs": 10,
+  "healthy_index": 7,
+  "healthy_class": "No-Anomaly",
+  "class_names": [
+    "Cell",
+    "Cell-Multi",
+    "Cracking",
+    "Diode",
+    "Diode-Multi",
+    "Hot-Spot",
+    "Hot-Spot-Multi",
+    "No-Anomaly",
+    "Offline-Module",
+    "Shadowing",
+    "Soiling",
+    "Vegetation"
+  ],
+  "metrics_are_percent": true,
+  "positive_class": "faulty",
+  "negative_class": "healthy",
+  "summary_mean_std": {
+    "acc": {
+      "mean": 94.78,
+      "std": 0.5613475849338903
+    },
+    "precision": {
+      "mean": 96.28381605656826,
+      "std": 0.6044280775000563
+    },
+    "recall": {
+      "mean": 93.15999999999998,
+      "std": 1.080329167944245
+    },
+    "f1": {
+      "mean": 94.69198493750207,
+      "std": 0.5907103662572443
+    },
+    "mcc": {
+      "mean": 89.61423431306855,
+      "std": 1.1027568166130939
+    },
+    "auc": {
+      "mean": 98.301745,
+      "std": 0.30814427938331884
+    }
+  },
+  "per_run": [
+    {
+      "TP": 934.0,
+      "TN": 972.0,
+      "FP": 28.0,
+      "FN": 66.0,
+      "acc": 0.953,
+      "precision": 0.9708939708939709,
+      "recall": 0.934,
+      "f1": 0.9520897043832823,
+      "mcc": 0.9066548412785058,
+      "auc": 0.9883654999999999,
+      "run_dir": "fusion_vit-b_effv2s_staged-finetune_10epoch-ISM_1428",
+      "confusion_path": "/scratch/project_2017015/hamid/JEFFNet/runs/fusion_vit-b_effv2s_staged-finetune_10epoch-ISM-10run/fusion_vit-b_effv2s_staged-finetune_10epoch-ISM_1428/test_metrics/confusion.npy"
+    },
+    {
+      "TP": 922.0,
+      "TN": 965.0,
+      "FP": 35.0,
+      "FN": 78.0,
+      "acc": 0.9435,
+      "precision": 0.9634273772204807,
+      "recall": 0.922,
+      "f1": 0.9422585590189066,
+      "mcc": 0.8878211704337251,
+      "auc": 0.978108,
+      "run_dir": "fusion_vit-b_effv2s_staged-finetune_10epoch-ISM_1764",
+      "confusion_path": "/scratch/project_2017015/hamid/JEFFNet/runs/fusion_vit-b_effv2s_staged-finetune_10epoch-ISM-10run/fusion_vit-b_effv2s_staged-finetune_10epoch-ISM_1764/test_metrics/confusion.npy"
+    },
+    {
+      "TP": 942.0,
+      "TN": 965.0,
+      "FP": 35.0,
+      "FN": 58.0,
+      "acc": 0.9535,
+      "precision": 0.9641760491299898,
+      "recall": 0.942,
+      "f1": 0.952959028831563,
+      "mcc": 0.9072399967228985,
+      "auc": 0.9811570000000001,
+      "run_dir": "fusion_vit-b_effv2s_staged-finetune_10epoch-ISM_4367",
+      "confusion_path": "/scratch/project_2017015/hamid/JEFFNet/runs/fusion_vit-b_effv2s_staged-finetune_10epoch-ISM-10run/fusion_vit-b_effv2s_staged-finetune_10epoch-ISM_4367/test_metrics/confusion.npy"
+    },
+    {
+      "TP": 913.0,
+      "TN": 971.0,
+      "FP": 29.0,
+      "FN": 87.0,
+      "acc": 0.942,
+      "precision": 0.9692144373673036,
+      "recall": 0.913,
+      "f1": 0.9402677651905252,
+      "mcc": 0.8854906499659495,
+      "auc": 0.979818,
+      "run_dir": "fusion_vit-b_effv2s_staged-finetune_10epoch-ISM_4385",
+      "confusion_path": "/scratch/project_2017015/hamid/JEFFNet/runs/fusion_vit-b_effv2s_staged-finetune_10epoch-ISM-10run/fusion_vit-b_effv2s_staged-finetune_10epoch-ISM_4385/test_metrics/confusion.npy"
+    },
+    {
+      "TP": 938.0,
+      "TN": 968.0,
+      "FP": 32.0,
+      "FN": 62.0,
+      "acc": 0.953,
+      "precision": 0.9670103092783505,
+      "recall": 0.938,
+      "f1": 0.9522842639593909,
+      "mcc": 0.9064079754040608,
+      "auc": 0.9842375,
+      "run_dir": "fusion_vit-b_effv2s_staged-finetune_10epoch-ISM_6211",
+      "confusion_path": "/scratch/project_2017015/hamid/JEFFNet/runs/fusion_vit-b_effv2s_staged-finetune_10epoch-ISM-10run/fusion_vit-b_effv2s_staged-finetune_10epoch-ISM_6211/test_metrics/confusion.npy"
+    },
+    {
+      "TP": 926.0,
+      "TN": 954.0,
+      "FP": 46.0,
+      "FN": 74.0,
+      "acc": 0.94,
+      "precision": 0.9526748971193416,
+      "recall": 0.926,
+      "f1": 0.9391480730223124,
+      "mcc": 0.8803451629690908,
+      "auc": 0.9809420000000001,
+      "run_dir": "fusion_vit-b_effv2s_staged-finetune_10epoch-ISM_625",
+      "confusion_path": "/scratch/project_2017015/hamid/JEFFNet/runs/fusion_vit-b_effv2s_staged-finetune_10epoch-ISM-10run/fusion_vit-b_effv2s_staged-finetune_10epoch-ISM_625/test_metrics/confusion.npy"
+    },
+    {
+      "TP": 922.0,
+      "TN": 959.0,
+      "FP": 41.0,
+      "FN": 78.0,
+      "acc": 0.9405,
+      "precision": 0.9574247144340602,
+      "recall": 0.922,
+      "f1": 0.9393785022924097,
+      "mcc": 0.8816036643831641,
+      "auc": 0.983436,
+      "run_dir": "fusion_vit-b_effv2s_staged-finetune_10epoch-ISM_6672",
+      "confusion_path": "/scratch/project_2017015/hamid/JEFFNet/runs/fusion_vit-b_effv2s_staged-finetune_10epoch-ISM-10run/fusion_vit-b_effv2s_staged-finetune_10epoch-ISM_6672/test_metrics/confusion.npy"
+    },
+    {
+      "TP": 933.0,
+      "TN": 966.0,
+      "FP": 34.0,
+      "FN": 67.0,
+      "acc": 0.9495,
+      "precision": 0.9648397104446742,
+      "recall": 0.933,
+      "f1": 0.9486527707168276,
+      "mcc": 0.899489905666785,
+      "auc": 0.9832685,
+      "run_dir": "fusion_vit-b_effv2s_staged-finetune_10epoch-ISM_857",
+      "confusion_path": "/scratch/project_2017015/hamid/JEFFNet/runs/fusion_vit-b_effv2s_staged-finetune_10epoch-ISM-10run/fusion_vit-b_effv2s_staged-finetune_10epoch-ISM_857/test_metrics/confusion.npy"
+    },
+    {
+      "TP": 949.0,
+      "TN": 955.0,
+      "FP": 45.0,
+      "FN": 51.0,
+      "acc": 0.952,
+      "precision": 0.954728370221328,
+      "recall": 0.949,
+      "f1": 0.9518555667001003,
+      "mcc": 0.9040162724393571,
+      "auc": 0.9862774999999999,
+      "run_dir": "fusion_vit-b_effv2s_staged-finetune_10epoch-ISM_8785",
+      "confusion_path": "/scratch/project_2017015/hamid/JEFFNet/runs/fusion_vit-b_effv2s_staged-finetune_10epoch-ISM-10run/fusion_vit-b_effv2s_staged-finetune_10epoch-ISM_8785/test_metrics/confusion.npy"
+    },
+    {
+      "TP": 937.0,
+      "TN": 965.0,
+      "FP": 35.0,
+      "FN": 63.0,
+      "acc": 0.951,
+      "precision": 0.9639917695473251,
+      "recall": 0.937,
+      "f1": 0.9503042596348884,
+      "mcc": 0.902353792043318,
+      "auc": 0.9845645000000001,
+      "run_dir": "fusion_vit-b_effv2s_staged-finetune_10epoch-ISM_9213",
+      "confusion_path": "/scratch/project_2017015/hamid/JEFFNet/runs/fusion_vit-b_effv2s_staged-finetune_10epoch-ISM-10run/fusion_vit-b_effv2s_staged-finetune_10epoch-ISM_9213/test_metrics/confusion.npy"
+    }
+  ],
+  "notes": [
+    "Binary metrics are derived by collapsing the multi-class confusion matrix into healthy vs faulty.",
+    "Rows of the confusion matrix are assumed to be true labels; columns are assumed to be predicted labels.",
+    "AUC requires per-sample logits/probabilities and labels. It cannot be recovered from confusion.npy alone."
+  ]
+}
