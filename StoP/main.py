@@ -281,7 +281,6 @@ def main(config, args):
     world_size = get_world_size()
     print(f'Initialized (rank/world-size) {rank}/{world_size}')
 
-    init_distributed_mode(args)
     device = torch.device(f'cuda:%s'%args.gpu)
 
     if is_main_process():

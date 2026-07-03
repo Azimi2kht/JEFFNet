@@ -1,14 +1,14 @@
 data:
   batch_size: 64
-  color_jitter_strength: 0.0
+  color_jitter_strength: 0.5
   pin_mem: true
-  num_workers: 10
-  image_folder: ilsvrc_2024-01-04_1913/
+  num_workers: 0
+  image_folder: PVF_10_112x112
   crop_size: 224
   crop_scale:
   - 0.3
   - 1.0
-  root_path: /datasets/
+  root_path: /scratch/project_2017015/hamid/JEFFNet/data/
   use_color_distortion: true
   use_gaussian_blur: true
   use_horizontal_flip: true
@@ -27,7 +27,7 @@ mask:
   num_enc_masks: 1
   num_pred_masks: 4
 logging:
-  folder: ./checkpoints/vit-b16/
+  folder: ./checkpoints/vit-b16-pvf10/
   write_tag: stop
 meta:
   copy_data: false
