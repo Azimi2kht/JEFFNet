@@ -9,3 +9,5 @@ logs/
 /*.sh
 *.pth.tar
 *.pt
+saliency_results/
+generate_branch_saliency.py
