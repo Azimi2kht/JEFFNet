@@ -237,16 +237,19 @@ class ImageNetSubset(object):
 
 
 class GaussianBlur(object):
-    def __init__(self, p=0.5, radius_min=0.1, radius_max=2.):
+    def __init__(self, p=0.5, radius_min=0.1, radius_max=2.0):
         self.prob = p
         self.radius_min = radius_min
         self.radius_max = radius_max
 
     def __call__(self, img):
-        if torch.bernoulli(torch.tensor(self.prob)) == 0:
+        if torch.rand(1).item() > self.prob:
             return img
 
-        radius = self.radius_min + torch.rand(1) * (self.radius_max - self.radius_min)
+        radius = (
+            self.radius_min
+            + torch.rand(1).item() * (self.radius_max - self.radius_min)
+        )
         return img.filter(ImageFilter.GaussianBlur(radius=radius))
 
 
