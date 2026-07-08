@@ -781,8 +781,17 @@ for seed in args.seeds:
         encoder = init_model(
             args.device, args.pretrained, args.model_name, args.patch_size, args.res
         )
-        tmp_dataset = datasets.ImageFolder(root=str(Path(args.root_path) / args.image_folder))
+        data_root = Path(args.root_path) / args.image_folder
+
+        if args.dataset_layout == "split":
+            tmp_dataset = datasets.ImageFolder(root=str(data_root / "train"))
+        else:
+            tmp_dataset = datasets.ImageFolder(root=str(data_root))
+
         num_classes = len(tmp_dataset.classes)
+
+        print("Classes used to build model:", tmp_dataset.classes)
+        print("num_classes used in classifier:", num_classes)
 
         model = FusionVitEff(
             vit_encoder=encoder,

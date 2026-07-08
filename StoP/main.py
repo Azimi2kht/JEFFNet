@@ -131,7 +131,7 @@ def init_model(device,
     for m in predictor.modules():
         init_weights(m)
 
-    print(encoder)
+    print(encoder, flush=True)
     return encoder, predictor
 
 def init_opt(

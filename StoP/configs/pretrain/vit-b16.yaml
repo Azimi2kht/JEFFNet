@@ -35,7 +35,7 @@ meta:
   use_float16: true
   pred_depth: 6
   emb_dim: 384
-  load_checkpoint: true
+  load_checkpoint: false
   model_name: deit_base
   read_checkpoint: null
 optimization:
