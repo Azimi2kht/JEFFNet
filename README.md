@@ -86,8 +86,6 @@ Evaluation:
 python evaluate.py --config configs/pvf10.yaml --checkpoint path/to/checkpoint.pt
 ```
 
-*(Update commands and arguments to match the actual scripts in this repository.)*
-
 ## Evaluation Metrics
 
 Since both datasets are imbalanced, results are reported using macro-averaged metrics: accuracy, precision, recall, F1-score, macro-averaged one-vs-rest AUC, and multiclass Matthews correlation coefficient (MCC).
