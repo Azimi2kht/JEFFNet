@@ -64,8 +64,6 @@ Dataset splits, class distributions, and preprocessing details are described in 
 └── README.md
 ```
 
-*(Update this section to match the actual repository layout.)*
-
 ## Installation
 
 ```bash
