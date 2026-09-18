@@ -90,6 +90,12 @@ python evaluate.py --config configs/pvf10.yaml --checkpoint path/to/checkpoint.p
 
 Since both datasets are imbalanced, results are reported using macro-averaged metrics: accuracy, precision, recall, F1-score, macro-averaged one-vs-rest AUC, and multiclass Matthews correlation coefficient (MCC).
 
+## Model Weights
+
+The trained model weights are available on Hugging Face:
+
+[Hugging Face — JEFFNet](https://huggingface.co/Azimi2kht/JEFFNet)
+
 ## Citation
 
 If you use this code or find this work helpful, please cite:
